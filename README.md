@@ -1,41 +1,44 @@
-# Creator Ops Demos · 海外达人运营工具箱
+# 海外达人运营 · 从第一条评论到广告授权
 
-Four small, runnable examples for creator operations. Analyze multilingual comments, identify a creator’s explicitly listed business email, simulate WhatsApp replies, and track creator ad permissions. The examples use synthetic data, explicit rules and a local outbox.
+**[打开交互案例](https://cailetian.github.io/creator-ops-demos/)**　/　[Download ZIP](https://github.com/cailetian/creator-ops-demos/archive/refs/heads/main.zip)
 
-[下载完整演示 / Download ZIP](https://github.com/cailetian/creator-ops-demos/archive/refs/heads/main.zip)　·　[评论分析](comments.js)　·　[商务联系 Skill](SKILL.md)　·　[自动回复](followup.js)　·　[双平台广告授权](ad-codes.js)
+一位巴西达人回复「一条 TikTok 视频，800」。项目需要 TikTok 和 Instagram 双平台发布，现在能答应吗？先保留报价原文，核对币种和套餐范围。切换到第二个情境后，达人补齐了总价，系统就只问还缺的 Instagram 受众截图。
 
-**Quick start** — Download the repository, extract it and open [index.html](index.html) in a browser. No install, login or API key is needed for the interactive demo. Run `node --test demo.test.js` with Node.js 20+ to check the logic. The optional Apify command-line adapter is separate from the offline page.
+![WhatsApp 合作报价场景与处理建议](preview.png)
 
-![Interactive demo of an audience comment analysis using fictional data](preview.png)
+### 我在实际工作中如何使用 Codex
 
-## 三分钟体验
+我把达人合作中的判断写成 Skill 和项目规则，使用 Codex Computer Use 在已授权的 WhatsApp 桌面会话中核对历史、准备回复和跟进。项目记录分别追踪报价、材料和条款，价格承诺和特殊情况由负责人决定。执行常规回复后，要回读聊天界面核对发出的内容和发送状态。
 
-下载并解压，保留文件在同一目录，用浏览器打开 [index.html](index.html)。模拟数据来自虚构场景，不代表真实投放结果。以下是为作品展示重新实现的独立示例，未包含企业代码、生产配置、真实聊天或达人名单。
+这里用虚构达人 Lia 的四段业务情境复现这套工作方法。网页通过本地规则展示决定及依据，聊天情境使用预设状态，不读取真实 WhatsApp，也不会连接 Codex、自动登录或调用语言模型。报价、邮箱、授权标记及示例日期均为虚构，代码为独立演示实现。
 
-| 模块 | 试一试 | 应当看到 |
+### 按业务问题体验
+
+| 案例 | 业务判断 | 交给下一步的内容 |
 | --- | --- | --- |
-| [Apify 评论](comments.js) | 复制一条带 ID 的评论再分析 | 重复数增加，有效评论数量不变 |
-| [公开商务邮箱 Skill](SKILL.md) | 取消勾选公开状态 | 跳过查询，不输出邮箱 |
-| [WhatsApp 自动回复](followup.js) | 依次模拟合作意向、报价、STOP，再发合作意向 | 自动回复、人工审核、停止跟进、保持停止 |
-| [双平台广告授权](ad-codes.js) | 切换平台和回传进度 | 查看不同索码话术、异常排查及人工核验条件 |
+| [01 评论与脚本](https://cailetian.github.io/creator-ops-demos/#comments) | 过滤重复与噪声后，观众还在问什么？ | 可实拍的产品问题与待核实的功能 |
+| [02 商务联系方式](https://cailetian.github.io/creator-ops-demos/#contact) | 公开邮箱是否明确用于商务？ | 候选地址、来源与人工复核状态 |
+| [03 WhatsApp 对话](https://cailetian.github.io/creator-ops-demos/#bot) | 什么时候补问、等待或交给人？ | 报价范围、受众材料、条款确认及回执 |
+| [04 双平台广告授权](https://cailetian.github.io/creator-ops-demos/#ads) | 收到的码是否与本次合作匹配？ | 分平台的核验、到期及撤销状态 |
 
-### 01　从公开视频评论提取产品反馈
+### 复现一次发送状态不明的情况
 
-[采集适配器](apify.cjs) 支持读取指定 Dataset 或用外部提供的参数启动 Actor。网页直接使用 [12 条虚构样本](comments.json)。同一批数据先按评论 ID 去重，没有 ID 时比较规范化文本，再按中、英、葡语关键词分组。示例中过滤了 2 条噪声、2 条重复，剩余 8 条。3 条涉及价格，3 条涉及兼容性，可以优先考虑在脚本里讲清楚收费方式和适配设备。
+1. 在 WhatsApp 场景选择「双平台报价已明确」。对照会话，确认系统不会重复询价。
+2. 点击「模拟回执不明」，再点击「模拟发送并核对」。同一条来信已记录发送意图，重复操作被拦截。
+3. 选择「材料齐全，待审批」。即使报价和截图齐全，仍要等预算和双方条款确认。切到最后一项，查看符合交接条件的情形。
 
-一条评论可命中多个主题。相同短句可能来自不同的人，缺少 ID 时存在误合并的可能。关键词结果适合人工复核，不用于推断真实用户画像。
+### 示例代码
 
-### 02　核验公开商务联系方式
+- [评论采集](apify.cjs) 与 [分类](comments.js)　从 [12 条示例评论](comments.json) 中排除 2 条重复与 2 条噪声。单条可匹配多个主题，不把样本比例当作市场调查结果。
+- [商务联系 Skill](SKILL.md) 与 [规则示例](contact.js)　只使用给定的公开简介，保留来源，不预测私人地址。演示仅覆盖公开邮箱核验环节。
+- [对话决策与回执](followup.js)　根据项目、联系人和消息标识防重。页面只在内存里保留状态，刷新后清空。每个情境独立，重置演示后可重复体验。
+- [授权检查](ad-codes.js)　检查预设的帖子与授权状态，不使用真实授权码。
 
-[Skill](SKILL.md) 描述操作范围、核验步骤和输出格式。[本地示例](contact.js) 接收公开主页地址、公开状态和简介文字，仅提取明确标记为商务合作的邮箱。遇到多个候选、用途不明或来源未确认时，留给人工判断。页面使用固定的虚构来源。此示例不访问外部主页或查询私人资料。
+### Quick start
 
-### 03　模拟 WhatsApp 自动回复
+Open [the interactive case](https://cailetian.github.io/creator-ops-demos/) or extract the ZIP and open index.html. The walkthrough models a Brazilian creator partnership, including quote scope, missing audience evidence, escalation, delivery verification and ad permissions. Synthetic data only. Run `node --test demo.test.js` with Node.js 20+ for offline tests. No login or dependencies are required.
 
-[机器人](followup.js) 按会话 ID 维护状态，按消息 ID 防重。合作兴趣、初稿和发布通知触发英文模板回复，报价只出审核草稿，合同和付款转人工。STOP 可停止当前会话。回复写入本地模拟收件箱，重置或刷新后清空。没有登录 WhatsApp，也不会向任何人发消息。示例使用关键词规则，不能覆盖所有自然语言表达。
-
-### 04　Instagram 与 TikTok 广告授权码
-
-[授权状态逻辑](ad-codes.js) 根据已确认的合作范围、平台和帖子生成索码话术。示例只接受形如 `[DEMO-IG-A]` 和 `[DEMO-TT-A]` 的虚构标记。切换“原帖不符”“待平台核验”“已到期”等场景，比较下一步建议。
+### 按平台获取授权
 
 - **Instagram**　请创作者为指定 Reel 分享合作广告码。若没有入口，先对照另一条 Reel，区分账号资格与单条内容问题。参见 [Meta 合作广告说明](https://www.facebook.com/business/instagram/collaborate-with-creators)。
 - **TikTok**　请创作者在指定视频的广告设置中确认授权期限，生成并私下分享 Spark Ads 视频码。参见 [TikTok 视频授权说明](https://ads.tiktok.com/resources/help/article/how-to-create-spark-ads-for-smart-campaigns-on-tiktok-ads-manager?lang=en)。

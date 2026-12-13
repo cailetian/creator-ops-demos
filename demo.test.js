@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const {analyzeComments}=require('./comments'),{draftReply}=require('./followup'),{findBusinessContact}=require('./contact');
+const {analyzeComments}=require('./comments'),{decide,simulate,verifySend}=require('./followup'),{findBusinessContact}=require('./contact');
 const sample=require('./comments.json');
 const profile=(bio,publicProfile=true,source="https://example.org/demo?tracking=no")=>findBusinessContact({source,publicProfile,bio});
 test('Counts all valid comments once and allows topic overlap',()=>{
@@ -15,19 +15,6 @@ test('Invalid and empty datasets',()=>{
  assert.throws(()=>analyzeComments({}),TypeError);
  assert.equal(analyzeComments([null,{}]).valid,0);
 });
-test('Opt out wins over other intents and persists',()=>{
- assert.equal(draftReply('STOP, my rate is $50').stage,'stopped');
- assert.equal(draftReply('Interested','stopped').draft,'');
-});
-test('Sensitive requests are escalated',()=>assert.equal(draftReply('Invoice $100').draft,''));
-test('No automatic sends',()=>{
- for(const text of ['Brief please','Rate is $180','Draft attached','Posted','Hi','STOP']){
-  assert.equal(draftReply(text).send,false);
- }
-});
-test('Quote, draft and publication have different next steps',()=>{
- assert.deepEqual(['报价','draft','published'].map(x=>draftReply(x).stage),['negotiation','draft','published']);
-});
 test('Public business email and source only',()=>{
  const r=profile('Business: Book@example.org\nPersonal: hi@example.org');
  assert.deepEqual(r.contacts,['book@example.org']);assert.equal(r.source,'https://example.org/demo');
@@ -38,21 +25,6 @@ test('No personal-only, ambiguous, opt-out or unverified contact',()=>{
  }
  assert.equal(profile('Business: hi@example.org',false).status,'skip');
  assert.equal(profile('Business: hi@example.org',true,'bad URL').status,'review');
-});
-const {createBot}=require('./followup');
-test('Bot auto-replies once per incoming message in its simulated outbox',()=>{
- const b=createBot(),event={id:'01',chat:'studio',text:'I am interested'};
- assert.equal(b.receive(event).autoReplied,true);
- assert.equal(b.receive(event).stage,'duplicate');
- assert.equal(b.outbox.length,1);
- assert.equal(b.receive({...event,id:'02',text:'My rate is $90'}).autoReplied,false);
- assert.equal(b.outbox.length,1);
-});
-test('Opt out locks only the requesting chat',()=>{
- const b=createBot();b.receive({id:'1',chat:'A',text:'STOP'});
- assert.equal(b.receive({id:'2',chat:'A',text:'draft attached'}).stage,'stopped');
- assert.equal(b.receive({id:'2',chat:'B',text:'draft attached'}).autoReplied,true);
- assert.equal(b.outbox.length,1);
 });
 const {collect}=require('./apify.cjs');
 test('Actor, polling and dataset path use a mock. No raw comments in output',async()=>{
@@ -83,4 +55,29 @@ test('TikTok route, no raw code in result',()=>{
 test('Missing code and unavailable entry give distinct instructions',()=>{
  assert.equal(assessAdCode({...example,message:''}).state,'request');
  assert.equal(assessAdCode({...example,message:'',issue:'missing'}).state,'troubleshoot');
+});
+const lead={project:'A',identity:'studio',messageId:5,authorized:true,currency:'BRL',fullScope:true};
+const receipt={sameChat:true,sameText:true,sent:true};
+for(const [key,value,state] of [['stop',true,'stop'],['group',true,'human'],['manual',true,'human'],['identity','', 'human'],['project','', 'human'],['money',true,'human'],['promised',true,'wait'],['reminded',true,'wait'],['uncertain',true,'check']]){
+ test('Guard: '+key,()=>{const r=decide({...lead,[key]:value});assert.equal(r.state,state);assert.equal(r.reply,'')});
+}
+test('Ask for missing information only',()=>{
+ assert.match(decide({...lead,currency:null}).reply,/moeda/);
+ assert.doesNotMatch(decide({...lead,fullScope:false}).reply,/moeda/);
+ assert.match(decide(lead).reply,/Instagram/);
+});
+test('Approval and explicit acceptance are distinct',()=>{
+ const complete={...lead,insights:true};
+ for(const x of [{},{approved:true},{accepted:true}])assert.equal(decide({...complete,...x}).state,'human');
+ assert.equal(decide({...complete,approved:true,accepted:true}).state,'handoff');
+});
+test('Uncertain delivery cannot be retried automatically',()=>{
+ const ledger=new Map();assert.equal(simulate(lead,{...receipt,sent:false},ledger),'unverified');
+ assert.equal(simulate(lead,receipt,ledger),'blocked');
+ assert.equal(simulate({...lead,project:'B'},receipt,ledger),'verified');
+});
+test('Missing permission does not send',()=>assert.equal(simulate({...lead,authorized:false},receipt,new Map()),'draft_only'));
+test('Outgoing content and identity must both match',()=>{
+ assert.equal(verifySend({...receipt,sameChat:false}),'unverified');
+ assert.equal(verifySend({...receipt,sameText:false}),'unverified');
 });
