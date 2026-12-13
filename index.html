@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>海外达人运营 · 三个交互演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#123832;font:16px/1.7 system-ui,"PingFang SC",sans-serif}main{max-width:1020px;padding:42px 26px;margin:auto}header,nav,.grid{display:flex;gap:18px;justify-content:space-between}header{align-items:center;border-bottom:1px solid #cbd6cd;padding-bottom:16px}small,header{font:600 12px/1.8 ui-monospace,monospace;letter-spacing:.1em;color:#36615a}h1{font-size:clamp(29px,5vw,46px);letter-spacing:-.03em;margin:30px 0 4px}p{margin:0 0 20px;color:#476560}nav{gap:8px;margin-top:32px}button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer;border:0;padding:10px 16px;font-weight:600;border-radius:6px}nav button{flex:1;background:#e1e8df}button[aria-pressed=true],button.go{background:#10584e;color:white}button:hover{filter:brightness(.93)}section{padding:28px 30px;background:white;margin-top:12px;border:1px solid #d7e2db;border-radius:10px}h2{font-size:23px;margin:0 0 6px}h3{margin:0 0 12px;font-size:17px}.grid>div{min-width:0;flex:1}.out{background:#edf5f1;padding:18px;border-radius:8px;overflow-wrap:anywhere;white-space:pre-line}textarea,select{width:100%;border:1px solid #c2d3c9;background:#fafbf9;padding:10px 12px;margin:4px 0 12px;border-radius:6px}textarea{display:block;font:14px/1.65 ui-monospace,monospace;resize:vertical}label{font-weight:600;font-size:14px}.go{font-size:15px}.bar{height:7px;background:#239783;border-radius:5px;margin:2px 0 10px}footer{font-size:13px;color:#506b61;margin-top:22px}strong{font-size:18px} @media(max-width:680px){main{padding:24px 14px}section{padding:16px}.grid,nav{flex-direction:column}nav{gap:5px}nav button{text-align:left}}
+</style>
+<main>
+<header><span>CREATOR OPERATIONS</span><span>● OFFLINE DEMO</span></header>
+<h1>海外达人运营工具箱</h1><p>体验评论分析、博主联系、自动回复与广告授权核验。全部使用模拟数据。</p>
+<nav aria-label="选择演示"><button data-tab="a">01　评论洞察</button><button data-tab="b">02　商务邮箱</button><button data-tab="c">03　自动回复</button><button data-tab="d">04　广告授权码</button></nav>
+<section id="a">
+<h2>Apify 评论数据分析</h2><p>从导出的 JSON 数组开始。按评论 ID 去重，无 ID 时使用规范化文本，过滤纯链接及无文字记录。</p>
+<div class="grid"><div><label for="data">模拟评论 · 可编辑</label><textarea id="data" rows="10" spellcheck="false"></textarea><button class="go" id="count">重新分析</button></div><div class="out" id="result" aria-live="polite"></div></div>
+</section>
+<section id="b" hidden>
+<h2>博主公开商务联系方式 Skill</h2><p>检查公开简介里的合作标记。只显示有明确商务用途的候选邮箱，保留来源供人工核对。</p>
+<div class="grid"><div><label for="bio">模拟公开简介 · example.org/studio</label><textarea id="bio" rows="5">Studio Notes
+Business: collabs@example.org
+Personal: hello@example.org</textarea>
+<label><input id="public" type="checkbox" checked> 已确认此简介公开</label><br><br><button id="lookup" class="go">核对联系方式</button></div><div id="contact" class="out" aria-live="polite"></div></div>
+</section>
+<section id="c" hidden>
+<h2>WhatsApp 自动回复机器人</h2><p>在模拟会话中，常见咨询自动回复，报价、付款和合同转人工。收到 STOP 后持续停止回复，直至重置演示。</p>
+<div class="grid"><div><label for="preset">切换模拟对话</label><select id="preset"><option>Interested! Can you send the brief?</option><option>My rate is $250 for a video.</option><option>Here is the draft.</option><option>Posted!</option><option>Please send the contract.</option><option>STOP</option></select><label for="msg">来信 · 可编辑</label><textarea id="msg" rows="3"></textarea><button id="reply" class="go">模拟收到来信</button> <button id="reset">重置会话</button></div><div id="suggestion" class="out" aria-live="polite"></div></div>
+</section>
+<section id="d" hidden>
+<h2>Instagram 与 TikTok 广告授权码</h2>
+<p>模拟对象为合作帖 POST-A。按授权范围生成索码话术，分开处理回传与核验。仅模拟状态变化，无需填写真实码。</p>
+<div class="grid"><div>
+<label for="platform">合作平台</label><select id="platform"><option value="instagram">Instagram Partnership Ads</option><option value="tiktok">TikTok Spark Ads</option></select>
+<label for="event">模拟进度</label><select id="event"><option value="request">已确认合作范围，等待索码</option><option value="hold">双方尚未约定付费推广</option><option value="missing">达人找不到授权入口</option><option value="mismatch">回传的码与原帖不符</option><option value="pending">回传模拟码，待平台核验</option><option value="checked">已完成人工核验</option><option value="expired">已到期</option><option value="revoked">达人撤销授权</option></select>
+</div><div class="out" id="decision" aria-live="polite"></div></div></section>
+<p style="margin-top:22px"><a href="https://github.com/cailetian/creator-ops-demos" style="color:#10584e">GitHub 项目主页与源码 ↗</a></p><footer>本地规则演示，未连接平台或大模型。所有输入仅在当前页面处理。请使用虚构数据。机器人仅向本地模拟收件箱回复。</footer>
+</main>
+<script src="ad-codes.js"></script><script src="comments.js"></script><script src="contact.js"></script><script src="followup.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+for(const b of document.querySelectorAll('nav button')) b.onclick=()=>{
+ for(const item of document.querySelectorAll('nav button')) item.setAttribute('aria-pressed',String(item===b));
+ for(const sect of document.querySelectorAll('section'))sect.hidden=sect.id!==b.dataset.tab;
+};
+const pages={comments:'a',contact:'b',bot:'c',ads:'d'};
+function selectPage(){const id=Object.hasOwn(pages,location.hash.slice(1))?pages[location.hash.slice(1)]:'a';document.querySelector('[data-tab='+id+']').click()}
+window.addEventListener('hashchange',selectPage);selectPage();
+function route(){
+ const platform=el('platform').value,event=el('event').value;
+ const tag=platform==='instagram'?'IG':'TT';
+ const r=assessAdCode({platform,post:'POST-A',scope:event!=='hold',issue:event,
+ message:['request','hold','missing'].includes(event)?'':'[DEMO-'+tag+'-'+(event==='mismatch'?'B':'A')+']',
+ matched:true,verified:event==='checked',today:'2030-01-01',until:event==='expired'?'2029-12-01':'2030-02-01'});
+ el('decision').textContent=[r.next,r.draft,r.until?'模拟到期日 '+r.until:''].filter(Boolean).join('\n\n');
+}
+el('platform').onchange=el('event').onchange=route;route();
+el('data').value=JSON.stringify([{"id":"a","text":"Does this work offline on Android?"},{"id":"b","commentText":"Quanto custa a versão completa?"},{"commentId":"c","message":"下载之后一打开就闪退"},{"id":"a","text":"Does this work offline on Android?"},{"comment":"É grátis ou pago?"},{"content":"Where can I download it?"},{"text":"支持 iPhone 吗？"},{"text":"✨✨"},{"text":"Tem versão offline?"},{"text":"Can I install the free version?"},{"text":"https://example.invalid"},{"text":"Tem versão offline?"}],null,1);
+el('count').onclick=()=>{
+ const out=el('result');out.replaceChildren();
+ try{
+ const r=analyzeComments(JSON.parse(el('data').value));
+ const h=document.createElement('h3');h.textContent='有效评论 '+r.valid+' / '+r.total;out.append(h);
+ out.append('重复 '+r.duplicate+' 条　噪声 '+r.noise+' 条\n\n');
+ for(const [label,n] of Object.entries(r.counts)){
+ out.append(label+'　'+n+' 条');const bar=document.createElement('div');bar.className='bar';bar.style.width=(100*n/Math.max(1,r.valid))+'%';out.append(bar);}
+ out.append('一条评论可命中多个主题。条形长度表示该主题占有效评论的比例。');
+ }catch{out.textContent='请粘贴合法的 JSON 数组。'}
+};
+el('lookup').onclick=()=>{
+ const r=findBusinessContact({publicProfile:el('public').checked,bio:el('bio').value,source:'https://example.org/studio'});
+ el('contact').textContent=[r.contacts[0]||'没有可展示的候选邮箱',r.reason,r.source].filter(Boolean).join('\n\n');
+};
+let bot=createBot(),seq=0;
+el('reply').onclick=()=>{
+ const r=bot.receive({chat:'example',id:String(++seq),text:el('msg').value});
+ el('suggestion').textContent=[r.autoReplied?'已自动回复（模拟）':r.action,r.response||r.reviewDraft||'未回复', '本地模拟收件箱 · '+bot.outbox.length+' 条回复'].join('\n\n');
+};
+el('preset').onchange=()=>{el('msg').value=el('preset').value};
+el('reset').onclick=()=>{bot=createBot();el('suggestion').textContent='模拟会话已重置';el('preset').selectedIndex=0;el('preset').onchange()};
+el('count').click();el('lookup').click();el('preset').onchange();el('suggestion').textContent='点击「模拟收到来信」查看机器人如何处理。';
+</script></html>

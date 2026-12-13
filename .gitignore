@@ -1,0 +1,10 @@
+.env*
+*.log
+*.pem
+*.key
+*.csv
+*.xlsx
+actor-input.json
+local/
+node_modules/
+.DS_Store
