@@ -4,7 +4,55 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#18352f;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main{width:min(1120px,94%);margin:0 auto;padding-bottom:36px}header,.line,nav,.top,.person,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:20px 0;border-bottom:1px solid #ccd6cc}header b,small,.micro{font:650 12px/1.6 ui-monospace,monospace;letter-spacing:.08em}header b:before{content:"";display:inline-block;background:#ec8051;width:11px;height:11px;border-radius:50%;margin-right:9px}a{color:#146354;text-underline-offset:4px}header a{font-size:14px;font-weight:600}h1{font-size:clamp(29px,3.8vw,43px);margin:24px 0 4px;letter-spacing:-.04em;line-height:1.3}h2{font-size:23px;margin:0;line-height:1.4}p{color:#415c54;margin:7px 0 13px}nav{margin:22px 0 14px;gap:6px}nav a{display:block;flex:1;background:#e4e8df;color:#32524a;border-radius:8px;text-decoration:none;padding:12px;text-align:center;font-weight:650}nav a[aria-current=true],button{background:#125746;color:white}nav span{font:600 13px monospace;margin-right:8px;opacity:.78}article{border:1px solid #d3dbd0;background:white;border-radius:14px;overflow:hidden}.top{padding:20px 24px;border-bottom:1px solid #e1e7dd;flex-wrap:wrap}.top small{color:#647970}select,textarea,button{font:inherit;max-width:100%;border-radius:7px;border:1px solid #b5c8bb;padding:9px 12px;color:inherit}select{background:#fff;font-size:15px;font-weight:600}select:focus,button:focus,a:focus{outline:3px solid #df8950;outline-offset:3px}button{border:none;cursor:pointer;font-weight:650;color:white;font-size:14px}button:hover{background:#077660}.secondary{background:#e0eae1;color:#25483e}.secondary:hover{background:#cfe1d4}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;padding:24px}.grid>div{min-width:0}.paper{background:#f3f5ee;padding:19px;border-radius:10px}.chat{background:#e6efe8;padding:0 0 17px}.person{background:#d7e6dc;padding:13px 18px;border-radius:10px 10px 0 0;justify-content:flex-start}.avatar{display:grid;place-items:center;background:#185c50;color:white;font-weight:700;border-radius:50%;width:42px;height:42px}.person small{display:block;font-size:11px;letter-spacing:.03em;color:#49665c}.bubble{background:white;border-radius:2px 14px 14px 14px;font-size:15px;margin:16px 17px 0;padding:11px 14px;max-width:85%;width:fit-content;box-shadow:0 1px 2px #19382b15;overflow-wrap:anywhere}.mine{margin-left:auto;background:#cff1cc;border-radius:14px 2px 14px 14px}.sub{font-size:13px;color:#557164;margin-top:4px}.marker{color:#8c451d;background:#fff1de;font-size:13px;font-weight:650;padding:4px 10px;display:inline-block;border-radius:6px}h3{font-size:23px;line-height:1.4;margin:10px 0 6px}.row{border-bottom:1px solid #e2e8e0;padding:7px 0;font-size:14px;align-items:baseline}.row span{color:#587267}.row b{text-align:right}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 5px}.note{border-left:3px solid #ed9b66;padding:7px 13px;color:#4c625a;font-size:14px;margin-top:13px;background:#f7f7f2;white-space:pre-line}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:20px 0 10px}.how p,footer{font-size:14px}.how b{font-size:16px}.how small{display:block;color:#97613d}.flow{padding:13px 24px;background:#f7f9f5;border-top:1px solid #e1e7dd;font-size:14px}.flow a{font-weight:650}.bar{height:6px;background:#368c72;border-radius:5px;margin:4px 0 9px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 ui-monospace,monospace}textarea{font-size:14px;width:100%;background:#fff;display:block;margin:10px 0}.topic{padding:9px 0}details{margin:12px 0}summary{cursor:pointer;color:#216451;font-size:14px}footer{border-top:1px solid #cdd8ce;color:#577065;padding:16px 0}.label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
 @media(max-width:760px){h1{font-size:clamp(20px,6.8vw,30px)}h2{font-size:19px;text-wrap:balance}main{width:92%}nav{display:grid;grid-template-columns:1fr 1fr}nav a{font-size:14px;padding:10px 3px}.grid,.how{grid-template-columns:1fr;padding:14px;gap:14px}.top,.flow{padding:14px}.top label,.top select{display:block;width:100%}h2,h3{font-size:20px}header b{font-size:11px}.bubble{font-size:14px}.how{padding:20px 0;gap:7px}.how p{margin:4px 0}.row{font-size:13px}.line{flex-wrap:wrap}header a{font-size:13px}}
-.route{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;border-top:1px solid #d8e0d2;padding:9px 0;font-size:15px}.route span{text-align:right;color:#526a5f;font-size:14px}.route .sub{grid-column:1/-1;margin-top:0}.route.hit{color:#07624b;background:#d7eddb}.route.off{opacity:.65}.row b{overflow-wrap:anywhere}.note{overflow-wrap:anywhere}.flow span{flex:1}.flow a{white-space:nowrap}@media(max-width:650px){.route{grid-template-columns:1fr}.route span{text-align:left}.flow span{flex-basis:100%}.top label{font-size:14px}} .report{margin:0 24px 20px;padding:16px 20px;border:1px solid #d4e1d5;background:#f8faf6;border-radius:10px;font-size:14px}.report .line{flex-wrap:wrap}.reportItem{border-top:1px solid #d4e1d5;padding:10px 0}.reportItem div{margin-top:4px}.top label,.top select,.paper select{min-width:0;max-width:100%}@media(max-width:650px){.report{margin:0 12px 14px;padding:12px}.top label{display:grid;width:100%}.paper{padding:14px}} .filters{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 15px}.filters button{padding:7px 9px;font-size:13px}.insight{width:100%;display:grid;grid-template-columns:6em 1fr 6.3em;gap:12px;align-items:center;background:transparent;padding:12px 5px;color:#204f43;text-align:left;border-bottom:1px solid #d7e0d6;border-radius:0}.insight>span:last-child{text-align:right;font-variant-numeric:tabular-nums}.insight:hover,.insight[aria-pressed=true]{background:#dce9df}.track{background:#e0e5dc;height:7px;border-radius:8px}.track span{display:block;background:#48836e;height:100%;border-radius:8px}.insight[aria-pressed=true] .track span{background:#c46a35}.recommend,.advice{display:block;width:100%;padding:11px 14px;background:#edf4ee;color:#144f43;text-align:left;margin:8px 0;border-radius:7px;font-size:15px}.recommend:hover{background:#d9e8dd}.recommend span{display:block;color:#3b594e;font-size:14px;font-weight:400}h4{margin:16px 0 4px}@media(max-width:650px){.insight{font-size:13px;gap:5px;grid-template-columns:5em 1fr 5.8em}.filters button{font-size:12px;padding:6px 7px}.grid{padding:15px}} #source{background:white;padding:14px 19px;border:1px solid #d3dbd0;border-radius:10px}#source summary{font-size:16px;font-weight:650}#source pre{background:#152f2b;color:#eef6ef;font-size:13px;line-height:1.65;border-radius:8px;padding:14px;max-height:335px;overflow:auto;tab-size:2}#source .refs a{font-size:14px;display:inline-block;overflow-wrap:anywhere} </style>
+.route{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;border-top:1px solid #d8e0d2;padding:9px 0;font-size:15px}.route span{text-align:right;color:#526a5f;font-size:14px}.route .sub{grid-column:1/-1;margin-top:0}.route.hit{color:#07624b;background:#d7eddb}.route.off{opacity:.65}.row b{overflow-wrap:anywhere}.note{overflow-wrap:anywhere}.flow span{flex:1}.flow a{white-space:nowrap}@media(max-width:650px){.route{grid-template-columns:1fr}.route span{text-align:left}.flow span{flex-basis:100%}.top label{font-size:14px}} .report{margin:0 24px 20px;padding:16px 20px;border:1px solid #d4e1d5;background:#f8faf6;border-radius:10px;font-size:14px}.report .line{flex-wrap:wrap}.reportItem{border-top:1px solid #d4e1d5;padding:10px 0}.reportItem div{margin-top:4px}.top label,.top select,.paper select{min-width:0;max-width:100%}@media(max-width:650px){.report{margin:0 12px 14px;padding:12px}.top label{display:grid;width:100%}.paper{padding:14px}} .filters{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 15px}.filters button{padding:7px 9px;font-size:13px}.insight{width:100%;display:grid;grid-template-columns:6em 1fr 6.3em;gap:12px;align-items:center;background:transparent;padding:12px 5px;color:#204f43;text-align:left;border-bottom:1px solid #d7e0d6;border-radius:0}.insight>span:last-child{text-align:right;font-variant-numeric:tabular-nums}.insight:hover,.insight[aria-pressed=true]{background:#dce9df}.track{background:#e0e5dc;height:7px;border-radius:8px}.track span{display:block;background:#48836e;height:100%;border-radius:8px}.insight[aria-pressed=true] .track span{background:#c46a35}.recommend,.advice{display:block;width:100%;padding:11px 14px;background:#edf4ee;color:#144f43;text-align:left;margin:8px 0;border-radius:7px;font-size:15px}.recommend:hover{background:#d9e8dd}.recommend span{display:block;color:#3b594e;font-size:14px;font-weight:400}h4{margin:16px 0 4px}@media(max-width:650px){.insight{font-size:13px;gap:5px;grid-template-columns:5em 1fr 5.8em}.filters button{font-size:12px;padding:6px 7px}.grid{padding:15px}} #source{background:white;padding:14px 19px;border:1px solid #d3dbd0;border-radius:10px}#source summary{font-size:16px;font-weight:650}#source pre{background:#152f2b;color:#eef6ef;font-size:13px;line-height:1.65;border-radius:8px;padding:14px;max-height:335px;overflow:auto;tab-size:2}#source .refs a{font-size:14px;display:inline-block;overflow-wrap:anywhere} .reason,.guide{margin:16px 0;background:#fff;border:1px solid #d3dbd0;border-radius:14px;padding:24px;font-size:15px;overflow-wrap:anywhere}
+.reason{display:grid;grid-template-columns:minmax(0, .78fr) minmax(0, 1.22fr);gap:40px}
+.reason h3,.guide h3{font-size:22px;margin:6px 0 12px}
+.reason small,.guide small{color:#965124;font-size:12px;letter-spacing:.08em}
+.reasonstep{display:flex;gap:12px;margin-top:9px}
+.reasonstep i{font:600 12px/24px ui-monospace,monospace;color:#286656}
+.reasonstep p{margin:1px 0 2px;font-size:14px}
+.guide .line{flex-wrap:wrap}
+.guideRows>div,.adRow,.adHead,.matrix>div{display:grid;align-items:start;grid-template-columns:1fr 1.35fr 1.65fr;gap:18px;padding:12px;border-top:1px solid #dae3dc;font-size:14px}
+.guideRows>div{grid-template-columns:1fr 2.5fr}
+.reason+.guide{margin-top:0}
+.tip,.quoteEx{padding:12px 16px;background:#f7f6ef;border-left:3px solid #d5783c;margin:14px 0 0;color:#28453f;font-size:14px}
+.quoteEx{margin:0 0 14px}
+.scoreline,.fork,.connect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scoreline>div{padding:14px;background:#edf4ee;border-radius:9px}.scoreline b{display:block;font-size:23px;color:#125746}
+.matrix>div{grid-template-columns:1.25fr .7fr .7fr 3fr}
+.matrix .matrixHead,.adHead{background:#f2f5ef;color:#476457}
+.matrix{margin-bottom:9px}
+.diagram{background:#f3f6ef;padding:22px;border-radius:12px;text-align:center}
+.rootNode,.node{padding:12px 15px;border-radius:9px;border:1px solid #c4d6cd;background:white;font-weight:650;font-size:15px}
+.rootNode{background:#125746;color:#fff;width:fit-content;max-width:100%;margin:auto;padding:10px 26px}
+.rootNode.gate{color:#144a40;background:#deebe3}
+.node span{display:block;font-size:14px;font-weight:400;margin-top:4px;color:#435f58}
+.down,.connect{font-size:13px;color:#42665a;font-weight:650;padding:7px 0}
+.down{font-size:14px}
+.node.picked,.adRow.picked,.guideRows .picked{box-shadow:inset 0 0 0 2px #db8047;background:#fff5e9}
+.fork:not(.finalRow){position:relative;padding-top:15px}
+.fork:not(.finalRow)::before{content:"";position:absolute;border-top:1px solid #739483;left:16%;right:16%;top:0}
+.fork:not(.finalRow) .node{position:relative}
+.fork:not(.finalRow) .node::before{content:"";height:15px;position:absolute;width:1px;left:50%;top:-16px;background:#739483}
+.adGroup summary{font-size:16px;font-weight:650;padding:11px 0}
+.adRow button{color:#125746;background:transparent;text-align:left;padding:0;text-decoration:underline;text-underline-offset:4px}
+.adRow button:hover{color:#985024}
+.adRow span,.matrix span{color:#38584f}
+.askbox{margin:12px 0;background:#edf4ee;border-radius:8px;padding:12px 14px;font-size:14px}
+.askbox b{display:block;color:#135848;margin-bottom:3px}
+.askbox span{display:block;margin-top:6px;color:#476254}
+@media(max-width:710px){
+ .reason,.guide{padding:15px}.reason{grid-template-columns:1fr;gap:10px}
+ .diagram{padding:10px}.rootNode{padding:10px}.fork,.scoreline{grid-template-columns:1fr;gap:8px}
+ .fork:not(.finalRow){padding-top:0}.fork:not(.finalRow)::before,.fork:not(.finalRow) .node::before{display:none}
+ .node{text-align:left;padding:9px 12px}.connect{display:block}.connect span{display:none}.connect:before{content:'↓　根据回执与审批结果分别处理'}
+ .guideRows>div,.adRow{grid-template-columns:1fr;gap:6px;padding:12px}
+ .adHead{display:none}.adRow span:before{display:block;font-weight:650;color:#96613b;font-size:12px;content:'请达人补充'}.adRow span+span:before{content:'处理方案'}
+ .matrix>div{grid-template-columns:1.25fr .75fr .75fr;gap:4px;padding:9px 4px;font-size:13px}
+ .matrix>div>*:last-child{grid-column:1/-1}.matrix .matrixHead>*:last-child{display:none}
+ .scoreline>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:9px}.scoreline b{font-size:17px}
+}
+</style>
 <main><header><b>CREATOR OPERATIONS</b><a href="https://github.com/cailetian/creator-ops-demos">GitHub 源码 ↗</a></header>
 <h1>一位巴西达人，四个合作决策</h1>
 <p>一款工具 App 准备在 TikTok 和 Instagram 推广。跟着虚构达人 Lia 的合作案例，看运营如何从评论里找选题、联系达人、核对报价，最后交接广告授权。</p>
@@ -12,9 +60,9 @@
 <article><div class="top"><div><small id="step"></small><h2 id="question"></h2></div><label id="chooser">切换情境　<select id="scene"></select></label></div>
 <div class="grid"><div id="left"></div><div id="right" aria-live="polite"></div></div>
 <div id="report" class="report" aria-live="polite" hidden></div><div class="line flow"><span id="handoff"></span><a id="next"></a></div></article>
-<details id="source"></details><div class="how" id="method"></div>
+<div id="method"></div><div id="caseGuide"></div><details id="source"></details>
 <footer>公开案例采用虚构会话与模拟数据。实际工作由 Codex Computer Use 操作已授权的 WhatsApp 桌面界面。此页用本地规则复现判断过程，不访问真实账号、不发送消息、不存储授权码。</footer></main>
-<script src="comments.js?v=5"></script><script src="contact.js?v=3"></script><script src="followup.js?v=4"></script><script src="ad-codes.js?v=4"></script>
+<script src="comments.js?v=5"></script><script src="contact.js?v=3"></script><script src="followup.js?v=4"></script><script src="ad-codes.js?v=6"></script><script src="guide.js?v=6"></script>
 <script>
 const $=id=>document.getElementById(id);
 const sample=[
@@ -62,10 +110,10 @@ const stages={
 };
 let current,ledger=new Map(),platform='instagram';
 const implementation={
- comments:['多维评论分析与建议','按视频读取评论，计算六个维度的提及率，再根据本组证据选择试拍建议。','comments.js',[['评论分类',analyzeComments],['下载意向',getIntent],['建议排序',recommendComments],['生成简报',sampleBrief]],[['采集适配器','apify.cjs'],['模拟数据','comments.json']]],
+ comments:['多维评论分析与建议','按视频读取评论，计算六个维度的提及率，再根据本组证据选择试拍建议。','comments.js',[['评论分类',analyzeComments],['下载意向',getIntent],['建议排序',recommendComments],['生成简报',sampleBrief],['输出范例',exampleOutput]],[['采集适配器','apify.cjs'],['模拟数据','comments.json']]],
  contact:['公开商务邮箱与 IG DM','按平台检查来源、同一达人和公开状态。读取失败或候选冲突时暂停，确认没有邮箱才进私信名单。','contact.js',[['查询顺序',resolveContact],['识别邮箱',findBusinessContact],['读取样例',routeDataset]],[['查看 Skill','SKILL.md']]],
- bot:['私聊议价与汇报','先核对会话类型和项目，再补问缺项。报价与回执由模拟记录提供，已发送、仅草稿和待复核分开汇报。','followup.js',[['私聊判断',decide],['发送与防重',simulate],['回执核对',verifySend],['单人汇报',quoteReport],['汇总排序',reportRows]],[]],
- ads:['合作群授权排查','识别技术问题和议价混合消息。根据已核实的反馈选分支，再判断平台、原帖和期限能否交付。','ad-codes.js',[['群聊范围',groupRoute],['排查分支',adCases],['回传核验',assessAdCode]],[]]
+ bot:['私聊议价与汇报','先核对会话类型和项目，再补问缺项。报价与回执由模拟记录提供，已发送、仅草稿和待复核分开汇报。','followup.js',[['私聊判断',decide],['发送与防重',simulate],['回执核对',verifySend],['单人汇报',quoteReport],['汇总排序',reportRows],['流程图',quoteFlow]],[]],
+ ads:['合作群授权排查','识别技术问题和议价混合消息。根据已核实的反馈选分支，再判断平台、原帖和期限能否交付。','ad-codes.js',[['群聊范围',groupRoute],['排查分支',adCases],['补充材料',adGuide],['回传核验',assessAdCode]],[]]
 };
 function showSource(){
  const [title,explanation,file,steps,more]=implementation[current];
@@ -73,7 +121,7 @@ function showSource(){
  const box=$('source');
  box.open=false;
  box.innerHTML='<summary>查看实现 · '+title+'</summary><p>'+explanation+'</p><div class="filters">'+steps.map(([label,fn],i)=>'<button data-fn="'+i+'">'+label+'</button>').join('')+'</div><pre tabindex="0"><code id="snippet"></code></pre><div class="refs"></div>';
- box.querySelector('.refs').innerHTML=[[file,file],...more,['四组运行示例','examples.cjs'],['测试用例','demo.test.js']].map(([label,url])=>'<a href="'+base+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('　');
+ box.querySelector('.refs').innerHTML=[[file,file],...more,['业务说明与图表','guide.js'],['四组运行示例','examples.cjs'],['测试用例','demo.test.js']].map(([label,url])=>'<a href="'+base+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('　');
  const controls=Array.from(box.querySelectorAll('[data-fn]'));
  function pick(j){
   controls.forEach((b,k)=>{b.className=k===j?'':'secondary';b.setAttribute('aria-pressed',String(j===k))});
@@ -92,7 +140,7 @@ function render(){
  stages.ads=adCases(platform).map(x=>x[0]);
  $('report').hidden=current!=='bot';
  $('scene').innerHTML=stages[current].map((t,j)=>'<option value="'+j+'">'+t+'</option>').join('');
- $('method').innerHTML=[0,2,4].map((j,k)=>'<div><small>0'+(k+1)+'</small><b>'+p[4][j]+'</b><p>'+p[4][j+1]+'</p></div>').join('');
+ $('method').innerHTML=explainWorkflow(current,p[4]);
  showSource();paint();
 }
 function paint(){({comments,contact,bot,ads})[current](Number($('scene').value))}
@@ -148,6 +196,14 @@ const compareClips=['A','B'].map((key,index)=>{
  return sourceTitles[index+1]+'　产品相关 '+r.product+'/'+r.valid+'（'+pct(r.productRate)+'）';
 }).join('　/　');
 function comments(i){
+ $('caseGuide').innerHTML=exampleOutput(sample,analyzeComments,dimensions,pct)+'<div class="actions"><button id="reportExample">下载合并复盘范例 ↓</button><a href="https://github.com/cailetian/creator-ops-demos/blob/main/comment-report.md">查看完整报告与逐条标注 ↗</a></div>';
+ $('reportExample').onclick=()=>{
+   const a=document.createElement('a');
+   const html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>达人评论复盘范例</title><style>'+document.querySelector('style').textContent+'</style><main>'+$('commentOutput').outerHTML+'<section class="guide"><h3>逐条评论与建议</h3><pre id="printBrief"></pre></section></main></html>';
+   const page=new DOMParser().parseFromString(html,'text/html');
+   page.getElementById('printBrief').textContent=sampleBrief(clipData(''),sourceTitles[0],compareClips);
+   a.href=URL.createObjectURL(new Blob(['<!doctype html>'+page.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));a.download='达人评论复盘范例.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ };
  const r=clipData(clipFilter), topic=dimensions[i-1], s=r.suggestions.find(t=>t.topic===topic);
  const sourceIndex=['','A','B'].indexOf(clipFilter);
  const brief=sampleBrief(r,sourceTitles[sourceIndex],compareClips);
@@ -182,6 +238,7 @@ function comments(i){
  $('handoff').textContent='下轮试拍 · 保留地铁断网的冲突，只改变功能演示出现的时点。比较植入段留存和产品讨论占比，再核对归因安装与 CPI。';
 }
 function contact(i){
+ $('caseGuide').innerHTML=contactOutput(i);
  const names=['Instagram','TikTok','YouTube','Linktree'];
  const rows=names.map((platform,j)=>({platform,source:j===3?'https://linktr.ee/lia_demo':'https://example.org/'+platform.toLowerCase()+'/lia',
    sameCreator:true,publicProfile:true,links:j===0?['https://linktr.ee/lia_demo']:[],bio:['Apps • Brasil','Dicas de tecnologia','Aplicativos para o dia a dia','Meus links'][j]}));
@@ -205,6 +262,7 @@ function contact(i){
 let expandedReport=false;
 function drawReport(s){
  const delivery=ledger.get(JSON.stringify([s.project,s.identity,s.messageId]));
+ $('caseGuide').innerHTML=quoteFlow(s.messageId-1,delivery,quoteReport(s,delivery));
  const x=quoteReport(s,delivery);
  const previous={at:'11:10',name:'Lia',project:'旧合作 · 上线跟进',event:'正常等待',price:'沿用原约定，单独归档',docs:'已交接',terms:'已接受',sent:'本轮未发送',next:'由执行同事跟进，不套用到新报价',tt:'示例主页 A',wa:'示例会话 A'};
  const list=reportRows([previous,x],expandedReport);
@@ -216,6 +274,10 @@ function drawReport(s){
 function ads(i){
  const tt=platform==='tiktok', tag=tt?'TT':'IG', cases=adCases(platform);
  const [label,msg,evidence,reason,reply,options]=cases[i];
+ const cards=adGuide(platform),card=cards[i];
+ $('caseGuide').innerHTML=adTable(platform,cards,i)+'<p><a href="https://github.com/cailetian/creator-ops-demos/blob/main/ad-guide.md">打开双平台完整处理表和葡语话术 ↗</a></p>';
+ document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{choose(Number(b.dataset.case));$('step').scrollIntoView({block:'start'})});
+ document.querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>{platform=b.dataset.switch;render();$('adTable').scrollIntoView({block:'start'})});
  const route=groupRoute({topic:i===10?'mixed':'adcode',authorized:true,matched:true});
  const tech=!!msg;
  const step=i-11;
@@ -227,9 +289,11 @@ function ads(i){
  row('推广约定',step===0?'待确认':'已确认使用范围')+row('回传',step<2?'未收到':step===2?'帖子 B 的模拟码':'帖子 A 的模拟码')+row('期限',step===6?'撤销':step===5?'到期':step===4?'已核对':'待核实'))+'</div>';
  $('platform').value=platform;$('platform').onchange=e=>{platform=e.target.value;render()};
  const status=tech?(i===19?'等待补充':reply?'一次只问一个问题':'转人工核实'):r.state==='checked'?'模拟核验完成':'暂缓交接';
- const draft=tech?reply:step===1?(tt?'请按约定期限生成这条视频的 Spark Ads 授权码，通过约定的私密渠道回传。':'请通过约定的私密渠道回传这条 Reel 的合作广告码和授权期限。'):'';
+ const draft=i===13?'可以先确认这次合作的原帖链接吗？请勿将完整码发在群内。':tech?reply:step===1?(tt?'请按约定期限生成这条视频的 Spark Ads 授权码，通过约定的私密渠道回传。':'请通过约定的私密渠道回传这条 Reel 的合作广告码和授权期限。'):'';
  const moves=options||[ [[12,'已确认范围']],[[0,'无法生成'],[14,'已收到']],[[14,'已换回正确原帖']],[[15,'已核验通过'],[13,'核验不匹配']],[[16,'已到期'],[17,'撤销']],[[12,'已确认续期']],[[0,'返回排查起点']] ][step];
- $('right').innerHTML=result(status,label,tech?reason:r.next)+(draft?note('群内回复草稿 · 未发送\n'+draft):'')+
+ $('right').innerHTML=result(status,label,tech?reason:r.next)+
+ '<div class="askbox"><b>'+(card.needsReply?'请达人补充':'当前无需再问达人')+'</b>'+card.ask+'</div>'+
+ (draft?note('群内回复草稿 · 未发送\n'+draft+'\n'+card.pt):'')+
  '<div class="label">选择后续情况</div><div class="actions">'+moves.map(([n,t],idx)=>'<button data-go="'+n+'" class="'+(idx?'secondary':'')+'">'+t+'</button>').join('')+'</div>'+(i?'<button class="secondary" id="restart">↺ 从「生成不了」重新排查</button>':'');
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.go)));
  if(i)$('restart').onclick=()=>choose(0);

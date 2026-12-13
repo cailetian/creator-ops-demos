@@ -189,3 +189,32 @@ test('CLI per-video output separates posts but never publishes URLs or identifie
  assert.deepEqual(s.byVideo.map(x=>x.productRate),[0,1]);
  assert.doesNotMatch(JSON.stringify(s),/lab-test|internal-id|example.invalid/);
 });
+const {adGuide}=require('./ad-codes');
+const {quoteFlow,exampleOutput,contactOutput,adTable}=require('./guide');
+for(const platform of ['instagram','tiktok']){
+ test(platform+' case guide covers all 20 situations and limits creator follow-ups',()=>{
+  const rows=adGuide(platform);
+  assert.equal(rows.length,20);
+  for(const [i,r] of rows.entries()){
+   assert.ok(r.label&&r.action&&r.ask);
+   assert.equal(r.needsReply,[0,1,2,3,4,5,6,8,10,12,13].includes(i));
+   assert.equal(r.needsReply,!!r.pt);
+  }
+  assert.match(rows[13].ask,/原帖链接/);
+  assert.match(rows[17].action,/停用/);
+  assert.match(rows[6].ask,platform==='instagram'?/邀请/:/期限/);
+  assert.equal((adTable(platform,rows,6).match(/data-case=/g)||[]).length,20);
+ });
+}
+test('A technical request never makes the quote workflow take a group chat',()=>{
+ assert.match(quoteFlow(9),/aria-current="step"><b>合作群/);
+ assert.match(quoteFlow(1,'unverified'),/aria-current="step"><b>暂停重发/);
+ assert.match(quoteFlow(1,'verified'),/aria-current="step"><b>已发送/);
+ assert.match(quoteFlow(8),/aria-current="step"><b>交接执行/);
+});
+test('Combined sample and contact handoffs use the appropriate evidence',()=>{
+ const {dimensions,pct}=require('./comments');
+ const output=exampleOutput(sample,analyzeComments,dimensions,pct);
+ for(const phrase of ['3/10 · 30%','8/10 · 80%','11/20 · 55%','功能体验 + 竞品与替代'])assert.ok(output.includes(phrase));
+ assert.match(contactOutput(4),/Linktree/);assert.match(contactOutput(5),/读取失败/);
+});
