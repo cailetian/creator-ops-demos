@@ -81,3 +81,35 @@ test('Outgoing content and identity must both match',()=>{
  assert.equal(verifySend({...receipt,sameChat:false}),'unverified');
  assert.equal(verifySend({...receipt,sameText:false}),'unverified');
 });
+const {routeDataset,resolveContact}=require('./contact');
+const chain=['Instagram','TikTok','YouTube','Linktree'].map((platform,i)=>({
+ platform,source:i===3?'https://linktr.ee/sample':'https://example.org/'+i,
+ links:i===0?['https://linktr.ee/sample?from=ig']:[],publicProfile:true,sameCreator:true,bio:''
+}));
+const patchRow=(i,data)=>chain.map((r,j)=>i===j?{...r,...data}:r);
+for(let i=0;i<4;i++)test('Stop at the first qualified contact on '+chain[i].platform,()=>{
+ const rows=patchRow(i,{bio:'Business: demo@example.org'});let reads=0;
+ const r=resolveContact(platform=>{reads++;return rows.find(x=>x.platform===platform)});
+ assert.equal(reads,i+1);assert.equal(r.platform,chain[i].platform);assert.equal(r.channel,'Email');
+});
+test('Linktree mailto button retains source without tracking',()=>{
+ const r=routeDataset(patchRow(3,{buttons:[{title:'Parcerias',href:'mailto:lia@example.org?x=1'}]}));
+ assert.equal(r.email,'lia@example.org');assert.equal(r.source,'https://linktr.ee/sample');
+});
+test('Only a completed search without email falls back to IG DM',()=>{
+ const r=routeDataset([...chain].reverse());assert.equal(r.channel,'IG DM');assert.equal(r.source,chain[0].source);
+ assert.ok(!('email' in r));assert.equal(routeDataset(chain.slice(0,3)).channel,'待复核');
+});
+test('Unrelated Linktree and identity conflicts need review',()=>{
+ assert.equal(routeDataset(patchRow(3,{source:'https://linktr.ee/unrelated'})).channel,'待复核');
+ assert.equal(routeDataset(patchRow(1,{sameCreator:false})).channel,'待复核');
+});
+test('Private address excluded; conflicts are not treated as no email',()=>{
+ assert.equal(routeDataset(patchRow(1,{bio:'Personal: a@example.org'})).channel,'IG DM');
+ assert.equal(routeDataset(patchRow(1,{bio:'Business: a@example.org b@example.org'})).channel,'待复核');
+});
+test('Opt-out, failed scrape, and absent profile have different outcomes',()=>{
+ assert.equal(routeDataset(patchRow(0,{bio:'No collabs'})).channel,'停止联系');
+ assert.equal(routeDataset(patchRow(2,{error:true})).channel,'待复核');
+ assert.equal(routeDataset(patchRow(2,{absent:true})).channel,'IG DM');
+});
