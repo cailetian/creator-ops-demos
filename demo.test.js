@@ -4,9 +4,9 @@ const sample=require('./comments.json');
 const profile=(bio,publicProfile=true,source="https://example.org/demo?tracking=no")=>findBusinessContact({source,publicProfile,bio});
 test('Counts all valid comments once and allows topic overlap',()=>{
  const r=analyzeComments(sample);
- assert.deepEqual([r.total,r.valid,r.noise,r.duplicate],[12,8,2,2]);
- assert.equal(r.counts['获取与安装'],3);
- assert.equal(r.items.find(i=>i.text.includes('闪退')).labels.length,2);
+ assert.deepEqual([r.total,r.valid,r.noise,r.duplicate],[24,20,2,2]);
+ assert.equal(r.counts['下载与使用'],4);
+ assert.equal(r.items.find(i=>i.text.includes('trava')).labels.length,2);
 });
 test('Same text with different comment IDs is preserved',()=>{
  assert.equal(analyzeComments([{text:'hello',id:1},{text:'hello',id:2}]).valid,2);
@@ -30,8 +30,8 @@ const {collect}=require('./apify.cjs');
 test('Actor, polling and dataset path use a mock. No raw comments in output',async()=>{
  const calls=[],responses=[{data:{id:'mock_run',status:'RUNNING'}},{data:{status:'SUCCEEDED',defaultDatasetId:'mock_data'}},sample];
  const fetcher=async(url,opts)=>{calls.push(opts.method);return {ok:true,json:async()=>responses.shift()}};
- const summary=await collect({token:'demo',actor:'demo~comments',input:{limit:12},allowRun:true,delay:async()=>{},fetcher});
- assert.deepEqual(calls,['POST','GET','GET']);assert.equal(summary.valid,8);assert.ok(!('items' in summary));
+ const summary=await collect({token:'demo',actor:'demo~comments',input:{limit:24},allowRun:true,delay:async()=>{},fetcher});
+ assert.deepEqual(calls,['POST','GET','GET']);assert.equal(summary.valid,20);assert.ok(!('items' in summary));
 });
 test('No Actor run without opt-in or with a bad ID',async()=>{
  let calls=0;const args={token:'demo',actor:'demo',input:{},fetcher:async()=>{calls++}};
@@ -153,4 +153,39 @@ for(const platform of ['instagram','tiktok'])test(platform+' evidence branches a
  assert.match(rows[10][4],/截图/);
  assert.doesNotMatch(rows[10][4],/报价|加钱/);
  assert.match(rows[6][0],platform==='instagram'?/批准/:/期限/);
+});
+test('Product share counts overlaps once; story and creator praise stay separate',()=>{
+ const r=analyzeComments(sample);
+ assert.equal(r.product,11);assert.equal(r.productRate,.55);
+ assert.deepEqual(r.counts,{'功能体验':6,'剧情与植入':7,'竞品与替代':3,'下载与使用':4,'付费与信任':3,'达人互动':3,'其他':0});
+ assert.deepEqual(r.intentCounts,{'获取咨询或其他':2,'计划或正在下载':1,'自述已下载或使用':1});
+ assert.equal(analyzeComments([{text:'plot twist'},{text:'Lia!'}]).productRate,0);
+ assert.equal(analyzeComments([]).productRate,null);
+});
+test('No keyword match means no advice. No negative download counted as an install',()=>{
+ assert.deepEqual(analyzeComments([{text:'hello'}]).suggestions,[]);
+ assert.equal(analyzeComments([{text:'Não consigo baixar'}]).items[0].intent,'拒绝或受阻');
+});
+test('Video-specific evidence changes the recommendation, not just the count',()=>{
+ const [a,b]=['A','B'].map(v=>analyzeComments(sample.filter(x=>x.videoId===v)));
+ assert.deepEqual([a.productRate,b.productRate],[.3,.8]);
+ assert.match(a.suggestions[0].title,/口播/);
+ assert.match(b.suggestions[0].title,/故障/);
+ assert.ok(!a.suggestions.find(x=>x.topic==='付费与信任'));
+ assert.match(b.suggestions.find(x=>x.topic==='竞品与替代').action,/离线/);
+ assert.ok(!a.suggestions.find(x=>x.topic==='竞品与替代').action.includes('离线'));
+});
+test('Custom competitor recognition and independent video identifiers',()=>{
+ const r=analyzeComments([{videoId:1,text:'FooBar'},{videoId:2,text:'FooBar'}],{competitors:['foobar']});
+ assert.equal(r.counts['竞品与替代'],2);
+});
+test('CLI outputs only aggregates and recommendations, never comment text',async()=>{
+ const s=await collect({dataset:'fake',token:'demo',fetcher:async()=>({ok:true,json:async()=>sample})});
+ assert.equal(s.suggestions.length,6);assert.ok(!JSON.stringify(s).includes('Amei a reviravolta'));
+});
+test('CLI per-video output separates posts but never publishes URLs or identifiers',async()=>{
+ const input=[{platform:'IG',videoUrl:'https://example.invalid/lab-test',text:'Story',id:1},{videoId:'internal-id',text:'App B',id:1}];
+ const s=await collect({dataset:'fake',token:'demo',fetcher:async()=>({ok:true,json:async()=>input})});
+ assert.deepEqual(s.byVideo.map(x=>x.productRate),[0,1]);
+ assert.doesNotMatch(JSON.stringify(s),/lab-test|internal-id|example.invalid/);
 });

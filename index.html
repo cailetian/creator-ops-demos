@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#18352f;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main{width:min(1120px,94%);margin:0 auto;padding-bottom:36px}header,.line,nav,.top,.person,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:20px 0;border-bottom:1px solid #ccd6cc}header b,small,.micro{font:650 12px/1.6 ui-monospace,monospace;letter-spacing:.08em}header b:before{content:"";display:inline-block;background:#ec8051;width:11px;height:11px;border-radius:50%;margin-right:9px}a{color:#146354;text-underline-offset:4px}header a{font-size:14px;font-weight:600}h1{font-size:clamp(29px,3.8vw,43px);margin:24px 0 4px;letter-spacing:-.04em;line-height:1.3}h2{font-size:23px;margin:0;line-height:1.4}p{color:#415c54;margin:7px 0 13px}nav{margin:22px 0 14px;gap:6px}nav a{display:block;flex:1;background:#e4e8df;color:#32524a;border-radius:8px;text-decoration:none;padding:12px;text-align:center;font-weight:650}nav a[aria-current=true],button{background:#125746;color:white}nav span{font:600 13px monospace;margin-right:8px;opacity:.78}article{border:1px solid #d3dbd0;background:white;border-radius:14px;overflow:hidden}.top{padding:20px 24px;border-bottom:1px solid #e1e7dd;flex-wrap:wrap}.top small{color:#647970}select,textarea,button{font:inherit;max-width:100%;border-radius:7px;border:1px solid #b5c8bb;padding:9px 12px;color:inherit}select{background:#fff;font-size:15px;font-weight:600}select:focus,button:focus,a:focus{outline:3px solid #df8950;outline-offset:3px}button{border:none;cursor:pointer;font-weight:650;color:white;font-size:14px}button:hover{background:#077660}.secondary{background:#e0eae1;color:#25483e}.secondary:hover{background:#cfe1d4}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;padding:24px}.grid>div{min-width:0}.paper{background:#f3f5ee;padding:19px;border-radius:10px}.chat{background:#e6efe8;padding:0 0 17px}.person{background:#d7e6dc;padding:13px 18px;border-radius:10px 10px 0 0;justify-content:flex-start}.avatar{display:grid;place-items:center;background:#185c50;color:white;font-weight:700;border-radius:50%;width:42px;height:42px}.person small{display:block;font-size:11px;letter-spacing:.03em;color:#49665c}.bubble{background:white;border-radius:2px 14px 14px 14px;font-size:15px;margin:16px 17px 0;padding:11px 14px;max-width:85%;width:fit-content;box-shadow:0 1px 2px #19382b15;overflow-wrap:anywhere}.mine{margin-left:auto;background:#cff1cc;border-radius:14px 2px 14px 14px}.sub{font-size:13px;color:#557164;margin-top:4px}.marker{color:#8c451d;background:#fff1de;font-size:13px;font-weight:650;padding:4px 10px;display:inline-block;border-radius:6px}h3{font-size:23px;line-height:1.4;margin:10px 0 6px}.row{border-bottom:1px solid #e2e8e0;padding:7px 0;font-size:14px;align-items:baseline}.row span{color:#587267}.row b{text-align:right}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 5px}.note{border-left:3px solid #ed9b66;padding:7px 13px;color:#4c625a;font-size:14px;margin-top:13px;background:#f7f7f2;white-space:pre-line}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:20px 0 10px}.how p,footer{font-size:14px}.how b{font-size:16px}.how small{display:block;color:#97613d}.flow{padding:13px 24px;background:#f7f9f5;border-top:1px solid #e1e7dd;font-size:14px}.flow a{font-weight:650}.bar{height:6px;background:#368c72;border-radius:5px;margin:4px 0 9px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 ui-monospace,monospace}textarea{font-size:14px;width:100%;background:#fff;display:block;margin:10px 0}.topic{padding:9px 0}details{margin:12px 0}summary{cursor:pointer;color:#216451;font-size:14px}footer{border-top:1px solid #cdd8ce;color:#577065;padding:16px 0}.label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
 @media(max-width:760px){h1{font-size:clamp(20px,6.8vw,30px)}h2{font-size:19px;text-wrap:balance}main{width:92%}nav{display:grid;grid-template-columns:1fr 1fr}nav a{font-size:14px;padding:10px 3px}.grid,.how{grid-template-columns:1fr;padding:14px;gap:14px}.top,.flow{padding:14px}.top label,.top select{display:block;width:100%}h2,h3{font-size:20px}header b{font-size:11px}.bubble{font-size:14px}.how{padding:20px 0;gap:7px}.how p{margin:4px 0}.row{font-size:13px}.line{flex-wrap:wrap}header a{font-size:13px}}
-.route{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;border-top:1px solid #d8e0d2;padding:9px 0;font-size:15px}.route span{text-align:right;color:#526a5f;font-size:14px}.route .sub{grid-column:1/-1;margin-top:0}.route.hit{color:#07624b;background:#d7eddb}.route.off{opacity:.65}.row b{overflow-wrap:anywhere}.note{overflow-wrap:anywhere}.flow span{flex:1}.flow a{white-space:nowrap}@media(max-width:650px){.route{grid-template-columns:1fr}.route span{text-align:left}.flow span{flex-basis:100%}.top label{font-size:14px}} .report{margin:0 24px 20px;padding:16px 20px;border:1px solid #d4e1d5;background:#f8faf6;border-radius:10px;font-size:14px}.report .line{flex-wrap:wrap}.reportItem{border-top:1px solid #d4e1d5;padding:10px 0}.reportItem div{margin-top:4px}.top label,.top select,.paper select{min-width:0;max-width:100%}@media(max-width:650px){.report{margin:0 12px 14px;padding:12px}.top label{display:grid;width:100%}.paper{padding:14px}} </style>
+.route{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;border-top:1px solid #d8e0d2;padding:9px 0;font-size:15px}.route span{text-align:right;color:#526a5f;font-size:14px}.route .sub{grid-column:1/-1;margin-top:0}.route.hit{color:#07624b;background:#d7eddb}.route.off{opacity:.65}.row b{overflow-wrap:anywhere}.note{overflow-wrap:anywhere}.flow span{flex:1}.flow a{white-space:nowrap}@media(max-width:650px){.route{grid-template-columns:1fr}.route span{text-align:left}.flow span{flex-basis:100%}.top label{font-size:14px}} .report{margin:0 24px 20px;padding:16px 20px;border:1px solid #d4e1d5;background:#f8faf6;border-radius:10px;font-size:14px}.report .line{flex-wrap:wrap}.reportItem{border-top:1px solid #d4e1d5;padding:10px 0}.reportItem div{margin-top:4px}.top label,.top select,.paper select{min-width:0;max-width:100%}@media(max-width:650px){.report{margin:0 12px 14px;padding:12px}.top label{display:grid;width:100%}.paper{padding:14px}} .filters{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 15px}.filters button{padding:7px 9px;font-size:13px}.insight{width:100%;display:grid;grid-template-columns:6em 1fr 6.3em;gap:12px;align-items:center;background:transparent;padding:12px 5px;color:#204f43;text-align:left;border-bottom:1px solid #d7e0d6;border-radius:0}.insight>span:last-child{text-align:right;font-variant-numeric:tabular-nums}.insight:hover,.insight[aria-pressed=true]{background:#dce9df}.track{background:#e0e5dc;height:7px;border-radius:8px}.track span{display:block;background:#48836e;height:100%;border-radius:8px}.insight[aria-pressed=true] .track span{background:#c46a35}.recommend,.advice{display:block;width:100%;padding:11px 14px;background:#edf4ee;color:#144f43;text-align:left;margin:8px 0;border-radius:7px;font-size:15px}.recommend:hover{background:#d9e8dd}.recommend span{display:block;color:#3b594e;font-size:14px;font-weight:400}h4{margin:16px 0 4px}@media(max-width:650px){.insight{font-size:13px;gap:5px;grid-template-columns:5em 1fr 5.8em}.filters button{font-size:12px;padding:6px 7px}.grid{padding:15px}} #source{background:white;padding:14px 19px;border:1px solid #d3dbd0;border-radius:10px}#source summary{font-size:16px;font-weight:650}#source pre{background:#152f2b;color:#eef6ef;font-size:13px;line-height:1.65;border-radius:8px;padding:14px;max-height:335px;overflow:auto;tab-size:2}#source .refs a{font-size:14px;display:inline-block;overflow-wrap:anywhere} </style>
 <main><header><b>CREATOR OPERATIONS</b><a href="https://github.com/cailetian/creator-ops-demos">GitHub 源码 ↗</a></header>
 <h1>一位巴西达人，四个合作决策</h1>
 <p>一款工具 App 准备在 TikTok 和 Instagram 推广。跟着虚构达人 Lia 的合作案例，看运营如何从评论里找选题、联系达人、核对报价，最后交接广告授权。</p>
@@ -12,27 +12,39 @@
 <article><div class="top"><div><small id="step"></small><h2 id="question"></h2></div><label id="chooser">切换情境　<select id="scene"></select></label></div>
 <div class="grid"><div id="left"></div><div id="right" aria-live="polite"></div></div>
 <div id="report" class="report" aria-live="polite" hidden></div><div class="line flow"><span id="handoff"></span><a id="next"></a></div></article>
-<div class="how" id="method"></div>
+<details id="source"></details><div class="how" id="method"></div>
 <footer>公开案例采用虚构会话与模拟数据。实际工作由 Codex Computer Use 操作已授权的 WhatsApp 桌面界面。此页用本地规则复现判断过程，不访问真实账号、不发送消息、不存储授权码。</footer></main>
-<script src="comments.js"></script><script src="contact.js?v=3"></script><script src="followup.js?v=4"></script><script src="ad-codes.js?v=4"></script>
+<script src="comments.js?v=5"></script><script src="contact.js?v=3"></script><script src="followup.js?v=4"></script><script src="ad-codes.js?v=4"></script>
 <script>
 const $=id=>document.getElementById(id);
 const sample=[
-  {"id":"a","text":"Does this work offline on Android?"},
-  {"id":"b","commentText":"Quanto custa a versão completa?"},
-  {"commentId":"c","message":"下载之后一打开就闪退"},
-  {"id":"a","text":"Does this work offline on Android?"},
-  {"comment":"É grátis ou pago?"},
-  {"content":"Where can I download it?"},
-  {"text":"支持 iPhone 吗？"},
-  {"text":"✨✨"},
-  {"text":"Tem versão offline?"},
-  {"text":"Can I install the free version?"},
-  {"text":"https://example.invalid"},
-  {"text":"Tem versão offline?"}
+ {"videoId":"A","id":"1","text":"O final do metrô me pegou! Quero parte 2.","zh":"地铁那段结尾太意外了，想看第二集。"},
+ {"videoId":"A","id":"2","text":"A cena do amigo sem sinal foi muito real.","zh":"朋友没信号的那一幕太真实了。"},
+ {"videoId":"A","id":"3","text":"A história é boa, mas a propaganda ficou forçada.","zh":"故事挺好，但广告插得太生硬。"},
+ {"videoId":"A","id":"4","text":"Amei a reviravolta!","zh":"喜欢这个反转！"},
+ {"videoId":"A","id":"5","text":"Lia, você é muito engraçada!","zh":"Lia，你太搞笑了！"},
+ {"videoId":"A","id":"6","text":"Lia, adorei sua camiseta.","zh":"Lia，我喜欢你的上衣。"},
+ {"videoId":"A","id":"7","text":"Na cena do metrô, funciona offline mesmo?","zh":"地铁那一幕，真能离线用吗？"},
+ {"videoId":"A","id":"8","text":"Já uso o App B. Por que trocar?","zh":"我已经用应用 B 了，为什么要换？"},
+ {"videoId":"A","id":"9","text":"Onde baixar o app?","zh":"去哪里下载这个应用？"},
+ {"videoId":"A","id":"10","text":"Cadê a parte 2?","zh":"第二集呢？"},
+ {"videoId":"B","id":"1","text":"Funciona offline no Android?","zh":"安卓可以离线用吗？"},
+ {"videoId":"B","id":"2","text":"Dá para ouvir com a tela bloqueada?","zh":"锁屏还能听吗？"},
+ {"videoId":"B","id":"3","text":"Qual a diferença entre esse app e o App B no modo offline?","zh":"这个应用的离线模式跟应用 B 有什么区别？"},
+ {"videoId":"B","id":"4","text":"Já uso o App B. É grátis aqui também?","zh":"我已经在用应用 B，这边也免费吗？"},
+ {"videoId":"B","id":"5","text":"Onde baixar? É seguro?","zh":"在哪里下载？安全吗？"},
+ {"videoId":"B","id":"6","text":"Vou baixar hoje e testar no iPhone.","zh":"今天打算下载到 iPhone 试试。"},
+ {"videoId":"B","id":"7","text":"Já baixei, mas trava quando abro.","zh":"下载好了，但打开就卡死。"},
+ {"videoId":"B","id":"8","text":"A versão grátis tem limite?","zh":"免费版有限制吗？"},
+ {"videoId":"B","id":"9","text":"A cena no metrô ficou ótima.","zh":"地铁那一幕拍得真好。"},
+ {"videoId":"B","id":"10","text":"Lia, acompanho seu canal há anos!","zh":"Lia，关注你的频道好几年了！"},
+ {"videoId":"A","id":"1","text":"O final do metrô me pegou! Quero parte 2."},
+ {"videoId":"B","id":"8","text":"A versão grátis tem limite?"},
+ {"videoId":"B","text":"https://example.invalid"},
+ {"videoId":"A","text":"✨✨"}
 ];
 const pages={
- comments:['选题与脚本','从评论里确定先拍什么','APIFY','把可验证的用户问题写进拍摄要求。',['采集评论','按视频读取 Apify 数据集，保留评论 ID，避免同一条重复计数。','核对样本','区分重复记录、纯链接和表情。允许一条评论出现多个主题。','转成选题','让达人用画面回答问题。上线后再看观看时长和获客成本。']],
+ comments:['评论与选题','下一条视频，哪一段值得改？','APIFY · COMMENT INSIGHTS','',['先分视频','按视频和评论 ID 去重，缺失 ID 时同视频内按规范化文本去重。过滤纯链接和无文字记录。','再看语境','规则匹配葡语等关键词，保留原话与示例译文。赞美达人、讨论剧情和下载意愿分别统计，语境需人工复核。','把建议交给团队','故障先交产品复现，脚本交达人试拍，竞品差异先验证。样本用于提出假设，下载表述不等于实际安装。']],
  contact:['查找商务邮箱','四处都找不到邮箱，怎么联系达人？','APIFY + CONTACT SKILL','',['先确认是同一位达人','从 Instagram 主页出发，沿公开关联链接核对 TikTok 和 YouTube。仅凭昵称相同不能合并账号。','依次读取公开资料','Apify 采集各平台简介、公开外链与联系按钮。Skill 识别 Business、Parcerias 等合作标记，排除私人邮箱，并记录来源。','按渠道交接','有明确邮箱就结束查找。确认没有邮箱时列入 IG DM，联系前核查历史。对方明确拒绝合作时停止跟进。']],
  bot:['WhatsApp 沟通','私聊怎样议价，哪些进展要汇报？','CODEX COMPUTER USE','先核对报价与材料，再决定是否交给负责人。',['只接管私聊','用 Codex Computer Use 核对 WhatsApp 私聊、项目和人工处理记录。议价不接管群聊，具体还价由负责人决定。','只补问缺项','Skill 分开记录币种、交付范围、受众材料和条款确认。常规问题按授权回复，价格与例外交给人决定。','核验后汇报','发送前保存草稿，发送后核对收件人、原文和回执。按项目汇总报价、缺项和下一步，状态不明时不重发。']],
  ads:['广告授权','达人在群里说「生成不了码」，怎么办？','AD PERMISSIONS','逐条核对授权，只有核验通过的素材才能交接。',['群里只接管授权问题','核对已授权的合作群、达人、帖子和使用范围。只处理技术问题，群内不接管议价。','按平台排查','先看已有证据，再问一个缺项。Instagram 比对其他 Reel 和专项资格，TikTok 核对原视频授权和期限。','交给投放','记录核验结果、使用范围和到期日。撤销或到期后停止使用，通知负责人。']]
@@ -43,12 +55,34 @@ const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>';
 const note=t=>'<div class="note">'+t+'</div>';
 const result=(status,title,body)=>'<div class="marker">'+status+'</div><h3>'+title+'</h3><p>'+body+'</p>';
 const stages={
- comments:['看全部评论','聚焦收费问题','聚焦设备兼容','聚焦安装体验'],
+ comments:['总览与建议',...dimensions],
  contact:['四处都没有邮箱 → IG DM','Instagram 找到邮箱','TikTok 找到邮箱','YouTube 找到邮箱','Linktree 找到邮箱','TikTok 读取失败','两个邮箱待核实'],
  bot:['01　只有单平台报价','02　双平台报价已明确','03　材料齐全，待审批','04　对方承诺稍后补发','05　发送回执不明','06　同事已接管','07　涉及付款与合同','08　对方拒绝合作','09　双方确认，交接制作','10　群聊询价，不接管'],
  ads:adCases('instagram').map(x=>x[0])
 };
 let current,ledger=new Map(),platform='instagram';
+const implementation={
+ comments:['多维评论分析与建议','按视频读取评论，计算六个维度的提及率，再根据本组证据选择试拍建议。','comments.js',[['评论分类',analyzeComments],['下载意向',getIntent],['建议排序',recommendComments],['生成简报',sampleBrief]],[['采集适配器','apify.cjs'],['模拟数据','comments.json']]],
+ contact:['公开商务邮箱与 IG DM','按平台检查来源、同一达人和公开状态。读取失败或候选冲突时暂停，确认没有邮箱才进私信名单。','contact.js',[['查询顺序',resolveContact],['识别邮箱',findBusinessContact],['读取样例',routeDataset]],[['查看 Skill','SKILL.md']]],
+ bot:['私聊议价与汇报','先核对会话类型和项目，再补问缺项。报价与回执由模拟记录提供，已发送、仅草稿和待复核分开汇报。','followup.js',[['私聊判断',decide],['发送与防重',simulate],['回执核对',verifySend],['单人汇报',quoteReport],['汇总排序',reportRows]],[]],
+ ads:['合作群授权排查','识别技术问题和议价混合消息。根据已核实的反馈选分支，再判断平台、原帖和期限能否交付。','ad-codes.js',[['群聊范围',groupRoute],['排查分支',adCases],['回传核验',assessAdCode]],[]]
+};
+function showSource(){
+ const [title,explanation,file,steps,more]=implementation[current];
+ const base='https://github.com/cailetian/creator-ops-demos/blob/main/';
+ const box=$('source');
+ box.open=false;
+ box.innerHTML='<summary>查看实现 · '+title+'</summary><p>'+explanation+'</p><div class="filters">'+steps.map(([label,fn],i)=>'<button data-fn="'+i+'">'+label+'</button>').join('')+'</div><pre tabindex="0"><code id="snippet"></code></pre><div class="refs"></div>';
+ box.querySelector('.refs').innerHTML=[[file,file],...more,['四组运行示例','examples.cjs'],['测试用例','demo.test.js']].map(([label,url])=>'<a href="'+base+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('　');
+ const controls=Array.from(box.querySelectorAll('[data-fn]'));
+ function pick(j){
+  controls.forEach((b,k)=>{b.className=k===j?'':'secondary';b.setAttribute('aria-pressed',String(j===k))});
+  $('snippet').textContent=steps[j][1].toString();
+  $('snippet').parentElement.scrollTop=0;
+ }
+ controls.forEach((b,k)=>b.onclick=()=>pick(k));pick(0);
+}
+
 function render(){
  current=ids.includes(location.hash.slice(1))?location.hash.slice(1):'bot';
  const i=ids.indexOf(current),p=pages[current],n=ids[(i+1)%4];
@@ -59,7 +93,7 @@ function render(){
  $('report').hidden=current!=='bot';
  $('scene').innerHTML=stages[current].map((t,j)=>'<option value="'+j+'">'+t+'</option>').join('');
  $('method').innerHTML=[0,2,4].map((j,k)=>'<div><small>0'+(k+1)+'</small><b>'+p[4][j]+'</b><p>'+p[4][j+1]+'</p></div>').join('');
- paint();
+ showSource();paint();
 }
 function paint(){({comments,contact,bot,ads})[current](Number($('scene').value))}
 function choose(i){$('scene').value=String(i);paint()}
@@ -106,15 +140,46 @@ function bot(i){
  }
  if(r.reply){$('send').onclick=()=>run(true);$('lost').onclick=()=>run(false)}
 }
+let clipFilter='';
+const sourceTitles=['两条视频合计','A · 地铁剧情版','B · 功能实测版'];
+const clipData=key=>analyzeComments(sample.filter(y=>!key||y.videoId===key));
+const compareClips=['A','B'].map((key,index)=>{
+ const r=clipData(key);
+ return sourceTitles[index+1]+'　产品相关 '+r.product+'/'+r.valid+'（'+pct(r.productRate)+'）';
+}).join('　/　');
 function comments(i){
- const r=analyzeComments(sample),keys=['','价格与付费','功能与兼容性','获取与安装'],topic=keys[i];
- const selected=r.items.filter(a=>!topic||a.labels.includes(topic));
- $('left').innerHTML='<div class="paper"><small>APIFY　/　模拟评论样本</small><h3>'+r.total+' 条原始评论，'+r.valid+' 条有效</h3><p>去除 '+r.duplicate+' 条重复和 '+r.noise+' 条噪声。同一条评论可以涉及多个主题。</p>'+
- Object.entries(r.counts).filter(([,c])=>c).map(([label,n])=>row(label,n+' 条')+'<div class="bar" style="width:'+100*n/r.valid+'%"></div>').join('')+'</div>';
- const briefs=['写入 Brief：拍一段从安装到第一次使用的过程，先回答费用和设备限制。','拍摄要求：录屏展示免费功能与付费入口，核对当地币种。','拍摄要求：说明设备型号和系统版本，实测断网前后的功能差异。','拍摄要求：展示正确下载入口。异常另附设备和报错信息，交产品团队核实。'];
- const titles=['让达人先回答观众最关心的问题','把收费信息放在演示之前','展示设备和真实操作条件','演示从下载到首次打开'];
- const notes=['收费、设备兼容和安装各出现 3 次。将三个问题写进 Brief，优先测试不同视频开场。','观众问完整版本价格。先向产品方核实免费范围，再拍收费说明，避免承诺永久免费。','观众问安卓能否离线使用。让达人实拍测试环境和操作结果，不推断所有设备都支持。','有用户反馈下载后闪退。把问题提交产品方排查，脚本中注明系统和版本。'];
- $('right').innerHTML=result('脚本建议',titles[i],notes[i])+row('关联评论',selected.length+' 条')+selected.slice(0,2).map(a=>note(a.text)).join('')+note(briefs[i])+'<div class="sub">这是选题线索，不能据此推断全市场偏好。</div>';
+ const r=clipData(clipFilter), topic=dimensions[i-1], s=r.suggestions.find(t=>t.topic===topic);
+ const sourceIndex=['','A','B'].indexOf(clipFilter);
+ const brief=sampleBrief(r,sourceTitles[sourceIndex],compareClips);
+ const details=r.items.filter(a=>a.labels.includes(topic));
+ $('left').innerHTML='<div class="paper"><small>APIFY · 模拟数据</small><div class="filters">'+sourceTitles.map((n,k)=>'<button class="'+(k===sourceIndex?'':'secondary')+'" data-clip="'+k+'">'+n+'</button>').join('')+'</div><h3>产品相关 '+r.product+' / '+r.valid+' 条　'+pct(r.productRate)+'</h3><div class="sub">原始 '+r.total+' 条，去重 '+r.duplicate+' 条，过滤噪声 '+r.noise+' 条。点击维度查看原话与改法。</div>'+
+ dimensions.map((t,k)=>'<button class="insight" data-topic="'+(k+1)+'" aria-pressed="'+(t===topic)+'"><span>'+t+'</span><span class="track"><span style="width:'+pct(r.counts[t]/r.valid)+'"></span></span><span>'+r.counts[t]+' 条 · '+pct(r.counts[t]/r.valid)+'</span></button>').join('')+
+ '<p class="sub">分母为有效评论。每条可标多个维度，产品相关评论按功能、竞品、下载、付费与信任去重合计。</p></div>';
+ document.querySelectorAll('[data-clip]').forEach(el=>el.onclick=()=>{clipFilter=['','A','B'][Number(el.dataset.clip)];paint()});
+ document.querySelectorAll('[data-topic]').forEach(el=>el.onclick=()=>choose(Number(el.dataset.topic)));
+ const evidence=a=>'<div class="note"><b>'+a.video+' · '+a.zh+'</b><div class="sub">'+a.text+'</div><div class="sub">'+a.labels.join(' · ')+(a.intent?' · '+a.intent:'')+'</div></div>';
+ let view='';
+ if(!i){
+  const a=clipData('A'),b=clipData('B');
+  view=result('对照两条视频 · 同一位达人','观众记住了反转，还是记住了产品？','剧情版有 '+a.counts[dimensions[1]]+' 条讨论剧情，其中 '+a.items.filter(y=>y.labels.includes(dimensions[1])&&y.related).length+' 条同时讨论产品。功能版有 '+b.counts[dimensions[0]]+' 条讨论功能，其中有用户反馈打开后卡死。')+
+  row('A · 地铁剧情版',a.product+'/'+a.valid+' 产品相关 · '+pct(a.productRate))+row('B · 功能实测版',b.product+'/'+b.valid+' 产品相关 · '+pct(b.productRate))+
+  '<h4>'+sourceTitles[sourceIndex]+' · 优先建议</h4>'+r.suggestions.slice(0,2).map(x=>'<button class="recommend" data-open="'+(dimensions.indexOf(x.topic)+1)+'">'+x.title+' ↗<span>'+x.action+'</span></button>').join('')+
+  '<div class="sub">故障和信任问题优先核实，再调整生硬的植入。点击建议查看依据。</div>';
+ }else if(s){
+  const sorted=[...details].sort((a,b)=>Number(/trava|forçada|diferença|seguro/.test(b.text))-Number(/trava|forçada|diferença|seguro/.test(a.text)));
+  view=result(s.topic+' · '+s.count+' 条 · '+pct(s.share),s.title,s.check)+
+   (i===4?Object.entries(r.intentCounts).map(([k,n])=>row(k,n+' 条')).join(''):'')+
+   '<div class="advice"><b>建议怎么改</b><br>'+s.action+'<div class="sub">下轮观察　'+s.metric+'</div></div>'+
+   sorted.slice(0,2).map(evidence).join('')+(sorted.length>2?'<details><summary>展开其余 '+(sorted.length-2)+' 条依据</summary>'+sorted.slice(2).map(evidence).join('')+'</details>':'');
+ }else view=result(topic+' · 0 条','当前样本没有足够依据','切换视频或补充采样，暂不对该维度提出结论。');
+ $('right').innerHTML=view+'<div class="actions"><button id="getBrief">下载本组建议简报 ↓</button><button class="secondary" id="jumpTopic">'+(i?'返回对照':'查看剧情建议')+'</button></div><div class="sub">简报包含当前样本各维度的原话、建议和复盘指标。</div>';
+ document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>choose(Number(el.dataset.open)));
+ $('jumpTopic').onclick=()=>choose(i?0:2);
+ $('getBrief').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',brief],{type:'text/plain;charset=utf-8'}));
+  a.download='达人评论复盘与拍摄建议_'+(clipFilter||'合计')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ };
+ $('handoff').textContent='下轮试拍 · 保留地铁断网的冲突，只改变功能演示出现的时点。比较植入段留存和产品讨论占比，再核对归因安装与 CPI。';
 }
 function contact(i){
  const names=['Instagram','TikTok','YouTube','Linktree'];

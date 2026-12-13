@@ -1,6 +1,6 @@
 # 海外达人运营 · 从评论选题到广告授权
 
-**[体验 41 个业务情境](https://cailetian.github.io/creator-ops-demos/)**　/　[直接查看邮箱查找流程](https://cailetian.github.io/creator-ops-demos/#contact)　/　[下载离线版](https://github.com/cailetian/creator-ops-demos/archive/refs/heads/main.zip)
+**[体验 44 个业务情境](https://cailetian.github.io/creator-ops-demos/)**　/　[直接查看邮箱查找流程](https://cailetian.github.io/creator-ops-demos/#contact)　/　[下载离线版](https://github.com/cailetian/creator-ops-demos/archive/refs/heads/main.zip)
 
 一款工具 App 准备在巴西投放。假设达人 Lia 适合拍摄，但简介没写邮箱。要继续找还是直接私信？她只报了 TikTok 的单价，能按双平台套餐提交吗？视频已经上线，什么时候可以交给投放同事？
 
@@ -8,22 +8,42 @@
 
 | 业务问题 | 我的处理方式 | 交付结果 |
 | --- | --- | --- |
-| [01 观众想看什么](https://cailetian.github.io/creator-ops-demos/#comments) | Apify 采集评论，去重、过滤噪声，归纳收费、兼容性与安装问题 | 脚本要点、待核实的产品问题 |
+| [01 观众想看什么](https://cailetian.github.io/creator-ops-demos/#comments) | Apify 采集评论，去重、过滤噪声，对比功能、剧情、竞品、下载、信任与达人互动 | 拍摄建议、产品核查清单与验证指标 |
 | [02 去哪里联系](https://cailetian.github.io/creator-ops-demos/#contact) | Instagram → TikTok → YouTube → 主页 Linktree，逐站核对公开商务邮箱 | 邮件名单或 IG DM 待办，附来源 |
 | [03 报价能否提交](https://cailetian.github.io/creator-ops-demos/#bot) | WhatsApp 只接管私聊议价，核对报价与材料，重要变化才通知 | 套餐报价、受众材料、条款状态、下一步 |
 | [04 广告能否交接](https://cailetian.github.io/creator-ops-demos/#ads) | 接管合作群 Ad Code 问题，按截图逐步排查，不在群内议价 | 可交接素材、待核验项和到期记录 |
 
-## 01 · 从观众的问题写出拍摄要求
+在每个演示下方展开 **查看实现**，可读到该页面实际使用的 JavaScript 函数。也可在项目目录运行 `node examples.cjs`，查看[四个场景的可执行示例](examples.cjs)。
 
-按视频用 Apify 读取评论，优先按评论 ID 去重，在没有 ID 时才比对规范化文本。剔除纯链接和无文字记录，允许一条评论同时提到几个问题。演示中的 12 条评论去掉 2 条重复和 2 条噪声，剩余 8 条。样本只用于演示。
+## 01 · 评论区里，观众在聊剧情还是产品？
 
-| 观众问什么 | 拍摄前需要确认 | 交给达人的拍摄要求 |
-| --- | --- | --- |
-| 完整版收费吗 | 免费范围与当地价格 | 录屏展示免费功能和付费入口 |
-| 安卓离线能用吗 | 设备、系统版本和网络要求 | 对照断网前后的操作画面 |
-| 安装后闪退怎么办 | 下载渠道与复现条件 | 展示正确安装步骤，异常交产品团队排查 |
+[打开交互分析与建议简报](https://cailetian.github.io/creator-ops-demos/#comments) · 选择剧情版或实测版，点击任一维度查看葡语原话与中文译文。可下载当前样本的建议、证据和复盘指标。
 
-发布后结合平均观看时长、跳出率和 CPI 比较脚本表现，再决定下一轮保留什么内容。
+**模拟结果**　同一位达人拍两条视频。剧情版 10 条有效评论中有 6 条聊情节，仅 1 条同时聊产品。实测版有 5 条提到功能，其中有人反馈打开后卡死。先让产品同事核实异常，再测试植入时点。
+
+| 维度 | 剧情版 A | 实测版 B | 下一步建议 | 验证指标 |
+| --- | --- | --- | --- | --- |
+| 功能体验 | 1/10 | 5/10 | 先复现卡死问题，再录屏对照联网和断网时的操作 | 故障反馈占比、演示段留存 |
+| 剧情与植入 | 6/10 | 1/10 | 保留地铁断网的冲突，把功能操作放到角色遇到问题的时刻 | 植入段留存、产品讨论占比 |
+| 竞品与替代 | 1/10 | 2/10 | 针对「和应用 B 有什么不同」，同设备、同网络实测离线步骤 | 比较类疑问占比、落地页点击率 |
+| 下载与使用 | 1/10 | 3/10 | 区分找入口、计划下载、自述使用，置顶官方入口 | 点击率、归因安装量、CPI |
+| 付费与信任 | 0/10 | 3/10 | 核实免费边界和权限用途，展示实际价格和官方来源 | 疑虑占比、落地页流失率 |
+| 达人互动 | 2/10 | 1/10 | 区分粉丝夸赞与产品兴趣，试用具体场景提问收尾 | 产品讨论占比、下载咨询占比 |
+
+**统计口径**　Apify 读取公开评论，按视频和评论 ID 去重。没有 ID 时，在同一视频内按规范化文本去重。24 条模拟记录去掉 2 条重复和 2 条噪声，保留 20 条。每条可有多个标签，分母为本组有效评论。功能、竞品、下载、付费与信任的并集计为产品相关，合计 11/20，剧情版 3/10，实测版 8/10。
+
+**下轮试拍**　保持达人、剧情、结尾和投放条件一致，只改变产品演示出现的时点。先比较植入段留存与产品讨论占比，再结合实际归因安装和 CPI 决定是否继续。两条样本无法证明因果关系。规则匹配仅供初筛，反讽、对比对象和用户真实意图需要复核。
+
+![剧情与植入的评论证据和试拍建议](comment-detail.png)
+
+**代码**　[采集与分视频汇总](apify.cjs) → [多标签分类、意向与建议生成](comments.js) → [模拟数据](comments.json)
+
+```js
+const { analyzeComments } = require('./comments')
+const rows = require('./comments.json').filter(x => x.videoId === 'A')
+const a = analyzeComments(rows)
+console.log(a.productRate, a.suggestions[0].topic) // 0.3  剧情与植入
+```
 
 ## 02 · 找不到邮箱也保留优质达人
 
@@ -43,6 +63,18 @@
 | Linktree 有明确合作按钮 | studio@example.org | Email | 记录来源，核实后发邮件 |
 | 四处均无邮箱 | 留空 | IG DM | 在 IG 主页核对历史，准备首次私信 |
 | TikTok 读取失败 | 留空 | 待复核 | 补查 TikTok，避免误判为无邮箱 |
+
+**代码**　[联系方式 Skill](SKILL.md) → [routeDataset、resolveContact 与邮箱筛选](contact.js) · 使用已规范化的公开资料演示。
+
+```js
+const { routeDataset } = require('./contact')
+const profiles = ['Instagram','TikTok','YouTube','Linktree'].map((platform, i) =>
+  i ? {platform, absent:true} : {platform, sameCreator:true, publicProfile:true,
+    source:'https://example.org/lia', bio:'Vídeos sobre apps'})
+console.log(routeDataset(profiles).channel) // IG DM
+profiles[1] = {platform:'TikTok', error:true}
+console.log(routeDataset(profiles).channel) // 待复核
+```
 
 ## 03 · WhatsApp 私聊怎样议价，哪些进展会上报？
 
@@ -69,6 +101,16 @@
 
 ![虚构的私聊报价和本轮汇报](preview.png)
 
+**代码**　[私聊判断、发送核验、汇报排序](followup.js) · 公开版展示结构化记录的处理方式，实际桌面会话没有接入仓库。
+
+```js
+const {decide, quoteReport, reportRows} = require('./followup')
+const q = {project:'demo', identity:'lia', currency:'BRL', fullScope:true}
+console.log(decide(q).zh) // 只补问 Instagram 材料
+console.log(decide({...q, group:true}).reply) // 空，不在群内议价
+console.log(reportRows([quoteReport(q, 'unverified')])[0].event) // 异常
+```
+
 ## 04 · 达人在合作群说「生成不了 Ad Code」，我怎么接手？
 
 **广告授权码流程接管已授权合作群中的技术沟通。** 先匹配达人、群、平台和原帖，确认已约定付费推广范围。群里同时问「码生成不了，能加钱吗」，只追问授权问题，费用另交商务负责人私下处理。
@@ -93,6 +135,17 @@
 
 [Meta 合作广告说明](https://www.facebook.com/business/instagram/collaborate-with-creators) · [TikTok 视频授权说明](https://ads.tiktok.com/resources/help/article/how-to-create-spark-ads-for-smart-campaigns-on-tiktok-ads-manager?lang=en)
 
+**代码**　[合作群接管、排查分支与授权核验](ad-codes.js) · 模拟码只用于验证判断过程。
+
+```js
+const {groupRoute, adCases, assessAdCode} = require('./ad-codes')
+console.log(groupRoute({topic:'mixed', authorized:true, matched:true})) // technical_only
+console.log(adCases('instagram')[0][4]) // 首次索取当前步骤的截图
+console.log(assessAdCode({platform:'tiktok', post:'POST-A', scope:true,
+  message:'[DEMO-TT-A]', matched:true, today:'2030-01-01', until:'2030-02-01'
+}).state) // pending，尚需核验
+```
+
 ## 演示与源代码
 
 网页使用本地规则和虚构资料，展示和实际工作相同的业务判断。不会连接真实 WhatsApp、广告账户或大模型，不发送邮件或私信。演示的资料读取使用预设的 Apify 输出样例，未发布内部脚本和真实记录。未确认关联的账号不能仅凭同名合并。
@@ -111,7 +164,7 @@ Open [the interactive case](https://cailetian.github.io/creator-ops-demos/) or e
 node --test demo.test.js
 ```
 
-读取已有数据集时，将 DATASET_ID 替换为自己的数据集标识。默认最多分析前 100 条，只打印汇总。
+读取已有数据集时，将 DATASET_ID 替换为自己的数据集标识。默认最多分析前 100 条。输出整体与逐视频分类、建议和验证指标，不打印原始评论和视频标识。以 videoId、postId、awemeId 或 videoUrl 区分视频，缺失标识的记录只参与整体分析。
 
 ```sh
 node apify.cjs --dataset DATASET_ID
