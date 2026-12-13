@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>海外达人合作案例 · 业务模拟</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#18352f;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main{width:min(1120px,94%);margin:0 auto;padding-bottom:36px}header,.line,nav,.top,.person,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:20px 0;border-bottom:1px solid #ccd6cc}header b,small,.micro{font:650 12px/1.6 ui-monospace,monospace;letter-spacing:.08em}header b:before{content:"";display:inline-block;background:#ec8051;width:11px;height:11px;border-radius:50%;margin-right:9px}a{color:#146354;text-underline-offset:4px}header a{font-size:14px;font-weight:600}h1{font-size:clamp(29px,3.8vw,43px);margin:24px 0 4px;letter-spacing:-.04em;line-height:1.3}h2{font-size:23px;margin:0;line-height:1.4}p{color:#415c54;margin:7px 0 13px}nav{margin:22px 0 14px;gap:6px}nav a{display:block;flex:1;background:#e4e8df;color:#32524a;border-radius:8px;text-decoration:none;padding:12px;text-align:center;font-weight:650}nav a[aria-current=true],button{background:#125746;color:white}nav span{font:600 13px monospace;margin-right:8px;opacity:.78}article{border:1px solid #d3dbd0;background:white;border-radius:14px;overflow:hidden}.top{padding:20px 24px;border-bottom:1px solid #e1e7dd;flex-wrap:wrap}.top small{color:#647970}select,textarea,button{font:inherit;max-width:100%;border-radius:7px;border:1px solid #b5c8bb;padding:9px 12px;color:inherit}select{background:#fff;font-size:15px;font-weight:600}select:focus,button:focus,a:focus{outline:3px solid #df8950;outline-offset:3px}button{border:none;cursor:pointer;font-weight:650;color:white;font-size:14px}button:hover{background:#077660}.secondary{background:#e0eae1;color:#25483e}.secondary:hover{background:#cfe1d4}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;padding:24px}.grid>div{min-width:0}.paper{background:#f3f5ee;padding:19px;border-radius:10px}.chat{background:#e6efe8;padding:0 0 17px}.person{background:#d7e6dc;padding:13px 18px;border-radius:10px 10px 0 0;justify-content:flex-start}.avatar{display:grid;place-items:center;background:#185c50;color:white;font-weight:700;border-radius:50%;width:42px;height:42px}.person small{display:block;font-size:11px;letter-spacing:.03em;color:#49665c}.bubble{background:white;border-radius:2px 14px 14px 14px;font-size:15px;margin:16px 17px 0;padding:11px 14px;max-width:85%;width:fit-content;box-shadow:0 1px 2px #19382b15;overflow-wrap:anywhere}.mine{margin-left:auto;background:#cff1cc;border-radius:14px 2px 14px 14px}.sub{font-size:13px;color:#557164;margin-top:4px}.marker{color:#8c451d;background:#fff1de;font-size:13px;font-weight:650;padding:4px 10px;display:inline-block;border-radius:6px}h3{font-size:23px;line-height:1.4;margin:10px 0 6px}.row{border-bottom:1px solid #e2e8e0;padding:7px 0;font-size:14px;align-items:baseline}.row span{color:#587267}.row b{text-align:right}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 5px}.note{border-left:3px solid #ed9b66;padding:7px 13px;color:#4c625a;font-size:14px;margin-top:13px;background:#f7f7f2;white-space:pre-line}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:20px 0 10px}.how p,footer{font-size:14px}.how b{font-size:16px}.how small{display:block;color:#97613d}.flow{padding:13px 24px;background:#f7f9f5;border-top:1px solid #e1e7dd;font-size:14px}.flow a{font-weight:650}.bar{height:6px;background:#368c72;border-radius:5px;margin:4px 0 9px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 ui-monospace,monospace}textarea{font-size:14px;width:100%;background:#fff;display:block;margin:10px 0}.topic{padding:9px 0}details{margin:12px 0}summary{cursor:pointer;color:#216451;font-size:14px}footer{border-top:1px solid #cdd8ce;color:#577065;padding:16px 0}.label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
@@ -83,15 +83,39 @@ nav a[aria-current=true]{background:#112e51}nav a span{color:#007c72}nav a[aria-
  .atlasOpts{justify-content:flex-end}.atlasOpts:before{content:'点图放大，可拖动查看';margin-right:auto;font-size:11px;color:#46647a}
  .atlasOpts #zoomOpen{display:none}
 }
+
+.atlas + .atlas{margin-top:16px}
+.atlas .sheet{display:block;cursor:zoom-in;background:#fff;border:none;border-radius:0;width:100%;line-height:0;padding:0}
+.sheet svg,.sheet img,#zoomArt img{display:block;width:100%;height:auto}
+.sheet:focus-visible{outline-offset:-3px}
+.atlasTools .sheetTitle{font-size:15px;color:#075b55;font-weight:750;padding:4px 10px;border-left:4px solid #009387;line-height:1.5}
+.atlasTools .jump{background:transparent;color:#114565}
+.atlasTools .jump:hover{color:#007d76;background:#e3f2f0}
+.branchBar{padding:12px 18px;display:flex;align-items:center;gap:9px;background:#f3faf9;border-top:1px solid #d6e7e7;flex-wrap:wrap;color:#16465a;font-size:14px}
+.branchBar button{border:1px solid #bfdedb;color:#025e57;padding:6px 13px;background:white;font-size:14px}
+.branchBar button:hover{background:#0a706a;color:white}
+#zoomArt img{max-width:none}
+@media(min-width:1000px){.sheet>*{max-height:max(540px,calc(100svh - 174px));object-fit:contain}}
+@media(max-width:760px){.atlasTools .sheetTitle,.atlasTools .jump{font-size:12px;flex:1;white-space:nowrap;text-align:center;padding:4px 2px}.branchBar{padding:9px;display:grid;grid-template-columns:1fr 1fr;gap:5px}.branchBar b{grid-column:1/-1;font-size:12px}.branchBar button{font-size:12px;padding:5px 1px}.atlasOpts button:first-child{display:none}.atlasView{justify-content:space-evenly}}
+#pngLink{font-size:14px;padding:4px 9px;color:#146259}#pngLink[hidden]{display:none}@media(max-width:760px){#pngLink{font-size:12px;padding:3px}}
 </style>
 <main><header><b>海外达人运营　/　案例图解</b><a href="https://github.com/cailetian/creator-ops-demos">GitHub 源码 ↗</a></header>
 <nav id="nav" aria-label="业务阶段"></nav>
-<section class="atlas" aria-label="业务图解">
+
+<section class="atlas" id="flowSheet" aria-label="处理流程图">
  <div class="atlasTools">
-  <div class="atlasView"><button data-view="overview" aria-pressed="true">知识库总览</button><button data-view="flow" aria-pressed="false">处理流程图</button><button id="tryCase">情境演示 ↓</button></div>
-  <div class="atlasOpts"><button id="zoomOpen">放大查看</button><button id="saveArt">下载矢量图 ↓</button></div>
+  <div class="atlasView"><strong class="sheetTitle">处理流程图</strong><button class="jump" id="toOverview">知识库总览 ↓</button><button class="jump" id="tryCase">情境演示 ↓</button></div>
+  <div class="atlasOpts"><button id="zoomOpen">放大查看</button><a id="pngLink" download="WhatsApp达人合作流程图.png" href="whatsapp-flow.png?v=8">高清原图 ↓</a><button id="saveArt">下载矢量图 ↓</button></div>
  </div>
- <button id="art" aria-label="放大图解"></button>
+ <button class="sheet" id="art" aria-label="放大流程图"></button>
+ <div class="branchBar" id="branchBar" aria-label="流程分支演示"></div>
+</section>
+<section class="atlas" id="overviewSheet" aria-label="知识库总览">
+ <div class="atlasTools">
+  <div class="atlasView"><strong class="sheetTitle">知识库总览</strong><button class="jump" id="toFlow">处理流程图 ↑</button><button class="jump" id="runCase">情境演示 ↓</button></div>
+  <div class="atlasOpts"><button id="zoomOverview">放大查看</button><button id="saveOverview">下载矢量图 ↓</button></div>
+ </div>
+ <button class="sheet" id="overview" aria-label="放大知识库"></button>
 </section>
 <dialog id="zoomPane" aria-label="图解大图"><div class="zoomTools"><button id="zoomDown">缩小 −</button><button id="zoomFit">适应宽度</button><button id="zoomUp">放大 ＋</button><button id="zoomClose">关闭 ×</button></div><div id="zoomArt" tabindex="0"></div></dialog>
 <article id="exercise"><div class="top"><div><small id="step"></small><h2 id="question"></h2></div><label id="chooser">切换情境　<select id="scene"></select></label></div>
@@ -168,37 +192,63 @@ function showSource(){
  controls.forEach((b,k)=>b.onclick=()=>pick(k));pick(0);
 }
 
-let sheetType='overview';
+
+const branches={
+ bot:[[9,'群聊询价'],[1,'材料待补'],[2,'提交审批'],[8,'双方确认']],
+ comments:[[1,'功能反馈'],[2,'剧情与植入'],[3,'竞品对比'],[0,'拍摄建议']],
+ contact:[[2,'TikTok 有邮箱'],[4,'Linktree 有邮箱'],[0,'无邮箱转私信'],[5,'读取失败']],
+ ads:[[1,'找不到入口'],[4,'按钮灰色'],[5,'生成报错'],[6,'品牌审批或期限']]
+};
 function mountAtlas(){
- const book=playbooks[current];
- const renderArt=()=>{
-  const svg=drawSheet(current,sheetType);
-  $('art').innerHTML=svg;
-  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(sheetType===b.dataset.view)));
-  $('art').setAttribute('aria-label','放大'+book.title+(sheetType==='overview'?'知识库总览':'流程图'));
-  $('saveArt').onclick=()=>{
-   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
-   a.download=book.title+'_'+(sheetType==='overview'?'知识库总览':'当前流程逻辑')+'.svg';
-   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
-  };
- };
- document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{sheetType=b.dataset.view;renderArt()});
- const dlg=$('zoomPane'),surface=$('zoomArt');
+ const book=playbooks[current],dlg=$('zoomPane'),surface=$('zoomArt');
+ const showCase=()=>{$('exercise').scrollIntoView({block:'start'});$('scene').focus({preventScroll:true})};
+ $('tryCase').onclick=$('runCase').onclick=showCase;
+ $('toOverview').onclick=()=>{$('overviewSheet').scrollIntoView();$('toFlow').focus({preventScroll:true})};
+ $('toFlow').onclick=$('goTop').onclick=()=>{$('nav').scrollIntoView();$('toOverview').focus({preventScroll:true})};
+ $('branchBar').innerHTML='<b>选择一个情境试试</b>';
+ for(const [i,label] of branches[current]){
+   const btn=document.createElement('button');
+   btn.textContent=(current==='ads'&&i===6?(platform==='instagram'?'品牌待审批':'期限不符'):label)+' →';
+   btn.dataset.branch=i;
+   btn.onclick=()=>{if(current==='comments')clipFilter='';choose(i);showCase()};
+   $('branchBar').append(btn);
+ }
+ $('pngLink').hidden=current!=='bot';
+ if(location.protocol==='file:' && !$('pngLink').href.startsWith('data:')){
+    $('pngLink').removeAttribute('download');$('pngLink').target='_blank';
+    $('pngLink').rel='noopener';$('pngLink').textContent='查看原图 ↗';
+ }
+ function bindSheet(type,target,open,save){
+   const svg=drawSheet(current,type),title=book.title+(type==='flow'?'流程图':'知识库总览');
+   const panel=$(target);
+   panel.innerHTML=svg;
+   panel.setAttribute('aria-label','放大'+title);
+   if(current==='bot'&&type==='flow'){
+     const photo=new Image(2880,1800);
+     photo.alt='WhatsApp 博主合作｜当前流程逻辑';
+     photo.onerror=()=>{panel.innerHTML=svg};
+     panel.replaceChildren(photo);photo.src=$('pngLink').getAttribute('href');
+   }
+   $(save).onclick=()=>{
+     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+     a.download=title+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+   };
+   panel.onclick=$(open).onclick=()=>{
+     surface.innerHTML=svg.replaceAll(current+type,'zoom'+current+type);
+     dlg.showModal();surface.firstElementChild.style.width=Math.max(surface.clientWidth-16,1120)+'px';
+     surface.scrollTo(0,0);
+   };
+ }
+ bindSheet('flow','art','zoomOpen','saveArt');
+ bindSheet('overview','overview','zoomOverview','saveOverview');
  function zoom(factor){
    const v=surface.clientWidth-16;
    const w=factor?Math.min(3300,Math.max(v,Math.round(surface.firstElementChild.getBoundingClientRect().width*factor))):v;
    surface.firstElementChild.style.width=w+'px';
  }
- $('art').onclick=$('zoomOpen').onclick=()=>{
-   surface.innerHTML=drawSheet(current,sheetType);dlg.showModal();
-   surface.firstElementChild.style.width=Math.max(surface.clientWidth-16,1120)+'px';
-   surface.scrollTo(0,0);
- };
  $('zoomDown').onclick=()=>zoom(.8);$('zoomUp').onclick=()=>zoom(1.25);
  $('zoomFit').onclick=()=>zoom(0);$('zoomClose').onclick=()=>dlg.close();
- $('tryCase').onclick=()=>{$('exercise').scrollIntoView({block:'start'});$('scene').focus({preventScroll:true})};
- $('goTop').onclick=()=>{$('nav').scrollIntoView({block:'start'});};
- renderArt();
+ dlg.onclose=()=>surface.replaceChildren();
 }
 
 function render(){

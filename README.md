@@ -1,6 +1,6 @@
 # 海外达人运营 · 从评论选题到广告授权
 
-**[体验 44 个业务情境](https://cailetian.github.io/creator-ops-demos/)**　/　[直接查看邮箱查找流程](https://cailetian.github.io/creator-ops-demos/#contact)　/　[下载离线版](https://github.com/cailetian/creator-ops-demos/archive/refs/heads/main.zip)
+**[打开 WhatsApp 流程图](https://cailetian.github.io/creator-ops-demos/#bot)**　/　**[体验 44 个业务情境](https://cailetian.github.io/creator-ops-demos/)**　/　[直接查看邮箱查找流程](https://cailetian.github.io/creator-ops-demos/#contact)　/　[下载离线版](https://github.com/cailetian/creator-ops-demos/archive/refs/heads/main.zip)
 
 一款工具 App 准备在巴西投放。假设达人 Lia 适合拍摄，但简介没写邮箱。要继续找还是直接私信？她只报了 TikTok 的单价，能按双平台套餐提交吗？视频已经上线，什么时候可以交给投放同事？
 
@@ -13,7 +13,7 @@
 | [03 报价能否提交](https://cailetian.github.io/creator-ops-demos/#bot) | WhatsApp 只接管私聊议价，核对报价与材料，重要变化才通知 | 套餐报价、受众材料、条款状态、下一步 |
 | [04 广告能否交接](https://cailetian.github.io/creator-ops-demos/#ads) | 接管合作群 Ad Code 问题，按截图逐步排查，不在群内议价 | 可交接素材、待核验项和到期记录 |
 
-进入任一演示，先看六个主题的 **知识库总览**，切换至 **处理流程图** 看判断分支。点图放大，或下载 SVG。选择 **情境演示** 试跑案例，下面还附有处理步骤和输出范例。
+每个演示先展示 **处理流程图**，下方是 **知识库总览**。点图放大，也可以直接从图下的情境按钮进入案例，查看处理步骤、输出范例和代码。
 
 [查看八张图的绘制代码](atlas.js) · 可直接查看[评论复盘样例](comment-report.md)、[WhatsApp 决策流程图](bot-flow.svg)和[双平台授权排查与葡语话术](ad-guide.md)。
 
@@ -23,13 +23,9 @@
 
 [交互演示](https://cailetian.github.io/creator-ops-demos/#comments)　/　[知识库总览](comments-overview.svg)　/　[处理流程图](comments-flow.svg)
 
-![Apify评论分析 · 知识库总览](comments-overview.svg)
-
-<details><summary>展开Apify评论分析流程图</summary>
-
 ![Apify评论分析 · 处理流程图](comments-flow.svg)
 
-</details>
+![Apify评论分析 · 知识库总览](comments-overview.svg)
 
 [打开交互分析与建议简报](https://cailetian.github.io/creator-ops-demos/#comments) · 选择剧情版或实测版，点击任一维度查看葡语原话与中文译文。可下载当前样本的建议、证据和复盘指标。
 
@@ -65,13 +61,9 @@ console.log(a.productRate, a.suggestions[0].topic) // 0.3  剧情与植入
 
 [交互演示](https://cailetian.github.io/creator-ops-demos/#contact)　/　[知识库总览](contact-overview.svg)　/　[处理流程图](contact-flow.svg)
 
-![达人商务邮箱查找 · 知识库总览](contact-overview.svg)
-
-<details><summary>展开达人商务邮箱查找流程图</summary>
-
 ![达人商务邮箱查找 · 处理流程图](contact-flow.svg)
 
-</details>
+![达人商务邮箱查找 · 知识库总览](contact-overview.svg)
 
 从确认过的 Instagram 主页出发，用 Apify 收集公开简介和外链，用 Skill 核对账号归属、地址用途和来源。找到唯一明确的商务邮箱就停止查找，避免同一位达人被多个渠道重复邀约。
 
@@ -106,13 +98,11 @@ console.log(routeDataset(profiles).channel) // 待复核
 
 [交互演示](https://cailetian.github.io/creator-ops-demos/#bot)　/　[知识库总览](bot-overview.svg)　/　[处理流程图](bot-flow.svg)
 
+![WhatsApp博主合作 · 处理流程图](whatsapp-flow.png)
+
+[查看高清原图](whatsapp-flow.png) · [试跑群聊询价、补材料、提交审批与双方确认](https://cailetian.github.io/creator-ops-demos/#bot)
+
 ![WhatsApp博主合作 · 知识库总览](bot-overview.svg)
-
-<details><summary>展开WhatsApp博主合作流程图</summary>
-
-![WhatsApp博主合作 · 处理流程图](bot-flow.svg)
-
-</details>
 
 我用 Codex Computer Use 操作已授权的 WhatsApp 桌面界面。Skill 先核对达人、项目、最新对话和人工处理记录。**议价只接管私聊。** 群里有人问价格，不收集报价、不自动还价。已有同事接手或达人明确拒绝时，停止自动跟进。
 
@@ -128,7 +118,7 @@ console.log(routeDataset(profiles).channel) // 待复核
 
 
 
-切换情境可看到当前步骤。模拟回执不明时，流程图会标出暂停重发的分支。
+切换情境后，演示下方的进度图会标出当前步骤。模拟回执不明时，可看到为什么需要暂停重发。
 
 **主动通知**只报重要新回复、交接、异常和需要拍板的事项。普通等待、没有变化和重复阻碍不反复通知。**按需汇总**按最近处理时间倒序排列，分开列出新项目报价和旧项目执行。逐人附已核实的 TikTok、Instagram 主页和 WhatsApp 联系方式，缺失项标为待提供。以下示例均为虚构数据。
 
@@ -155,13 +145,9 @@ console.log(reportRows([quoteReport(q, 'unverified')])[0].event) // 异常
 
 [交互演示](https://cailetian.github.io/creator-ops-demos/#ads)　/　[知识库总览](ads-overview.svg)　/　[处理流程图](ads-flow.svg)
 
-![广告授权码排查 · 知识库总览](ads-overview.svg)
-
-<details><summary>展开广告授权码排查流程图</summary>
-
 ![广告授权码排查 · 处理流程图](ads-flow.svg)
 
-</details>
+![广告授权码排查 · 知识库总览](ads-overview.svg)
 
 **广告授权码流程接管已授权合作群中的技术沟通。** 先匹配达人、群、平台和原帖，确认已约定付费推广范围。群里同时问「码生成不了，能加钱吗」，只追问授权问题，费用另交商务负责人私下处理。
 
