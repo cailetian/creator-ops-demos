@@ -4,17 +4,17 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#18352f;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main{width:min(1120px,94%);margin:0 auto;padding-bottom:36px}header,.line,nav,.top,.person,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:20px 0;border-bottom:1px solid #ccd6cc}header b,small,.micro{font:650 12px/1.6 ui-monospace,monospace;letter-spacing:.08em}header b:before{content:"";display:inline-block;background:#ec8051;width:11px;height:11px;border-radius:50%;margin-right:9px}a{color:#146354;text-underline-offset:4px}header a{font-size:14px;font-weight:600}h1{font-size:clamp(29px,3.8vw,43px);margin:24px 0 4px;letter-spacing:-.04em;line-height:1.3}h2{font-size:23px;margin:0;line-height:1.4}p{color:#415c54;margin:7px 0 13px}nav{margin:22px 0 14px;gap:6px}nav a{display:block;flex:1;background:#e4e8df;color:#32524a;border-radius:8px;text-decoration:none;padding:12px;text-align:center;font-weight:650}nav a[aria-current=true],button{background:#125746;color:white}nav span{font:600 13px monospace;margin-right:8px;opacity:.78}article{border:1px solid #d3dbd0;background:white;border-radius:14px;overflow:hidden}.top{padding:20px 24px;border-bottom:1px solid #e1e7dd;flex-wrap:wrap}.top small{color:#647970}select,textarea,button{font:inherit;max-width:100%;border-radius:7px;border:1px solid #b5c8bb;padding:9px 12px;color:inherit}select{background:#fff;font-size:15px;font-weight:600}select:focus,button:focus,a:focus{outline:3px solid #df8950;outline-offset:3px}button{border:none;cursor:pointer;font-weight:650;color:white;font-size:14px}button:hover{background:#077660}.secondary{background:#e0eae1;color:#25483e}.secondary:hover{background:#cfe1d4}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;padding:24px}.grid>div{min-width:0}.paper{background:#f3f5ee;padding:19px;border-radius:10px}.chat{background:#e6efe8;padding:0 0 17px}.person{background:#d7e6dc;padding:13px 18px;border-radius:10px 10px 0 0;justify-content:flex-start}.avatar{display:grid;place-items:center;background:#185c50;color:white;font-weight:700;border-radius:50%;width:42px;height:42px}.person small{display:block;font-size:11px;letter-spacing:.03em;color:#49665c}.bubble{background:white;border-radius:2px 14px 14px 14px;font-size:15px;margin:16px 17px 0;padding:11px 14px;max-width:85%;width:fit-content;box-shadow:0 1px 2px #19382b15;overflow-wrap:anywhere}.mine{margin-left:auto;background:#cff1cc;border-radius:14px 2px 14px 14px}.sub{font-size:13px;color:#557164;margin-top:4px}.marker{color:#8c451d;background:#fff1de;font-size:13px;font-weight:650;padding:4px 10px;display:inline-block;border-radius:6px}h3{font-size:23px;line-height:1.4;margin:10px 0 6px}.row{border-bottom:1px solid #e2e8e0;padding:7px 0;font-size:14px;align-items:baseline}.row span{color:#587267}.row b{text-align:right}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 5px}.note{border-left:3px solid #ed9b66;padding:7px 13px;color:#4c625a;font-size:14px;margin-top:13px;background:#f7f7f2;white-space:pre-line}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:20px 0 10px}.how p,footer{font-size:14px}.how b{font-size:16px}.how small{display:block;color:#97613d}.flow{padding:13px 24px;background:#f7f9f5;border-top:1px solid #e1e7dd;font-size:14px}.flow a{font-weight:650}.bar{height:6px;background:#368c72;border-radius:5px;margin:4px 0 9px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 ui-monospace,monospace}textarea{font-size:14px;width:100%;background:#fff;display:block;margin:10px 0}.topic{padding:9px 0}details{margin:12px 0}summary{cursor:pointer;color:#216451;font-size:14px}footer{border-top:1px solid #cdd8ce;color:#577065;padding:16px 0}.label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
 @media(max-width:760px){h1{font-size:clamp(20px,6.8vw,30px)}h2{font-size:19px;text-wrap:balance}main{width:92%}nav{display:grid;grid-template-columns:1fr 1fr}nav a{font-size:14px;padding:10px 3px}.grid,.how{grid-template-columns:1fr;padding:14px;gap:14px}.top,.flow{padding:14px}.top label,.top select{display:block;width:100%}h2,h3{font-size:20px}header b{font-size:11px}.bubble{font-size:14px}.how{padding:20px 0;gap:7px}.how p{margin:4px 0}.row{font-size:13px}.line{flex-wrap:wrap}header a{font-size:13px}}
-.route{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;border-top:1px solid #d8e0d2;padding:9px 0;font-size:15px}.route span{text-align:right;color:#526a5f;font-size:14px}.route .sub{grid-column:1/-1;margin-top:0}.route.hit{color:#07624b;background:#d7eddb}.route.off{opacity:.65}.row b{overflow-wrap:anywhere}.note{overflow-wrap:anywhere}.flow span{flex:1}.flow a{white-space:nowrap}@media(max-width:650px){.route{grid-template-columns:1fr}.route span{text-align:left}.flow span{flex-basis:100%}.top label{font-size:14px}} </style>
+.route{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;border-top:1px solid #d8e0d2;padding:9px 0;font-size:15px}.route span{text-align:right;color:#526a5f;font-size:14px}.route .sub{grid-column:1/-1;margin-top:0}.route.hit{color:#07624b;background:#d7eddb}.route.off{opacity:.65}.row b{overflow-wrap:anywhere}.note{overflow-wrap:anywhere}.flow span{flex:1}.flow a{white-space:nowrap}@media(max-width:650px){.route{grid-template-columns:1fr}.route span{text-align:left}.flow span{flex-basis:100%}.top label{font-size:14px}} .report{margin:0 24px 20px;padding:16px 20px;border:1px solid #d4e1d5;background:#f8faf6;border-radius:10px;font-size:14px}.report .line{flex-wrap:wrap}.reportItem{border-top:1px solid #d4e1d5;padding:10px 0}.reportItem div{margin-top:4px}.top label,.top select,.paper select{min-width:0;max-width:100%}@media(max-width:650px){.report{margin:0 12px 14px;padding:12px}.top label{display:grid;width:100%}.paper{padding:14px}} </style>
 <main><header><b>CREATOR OPERATIONS</b><a href="https://github.com/cailetian/creator-ops-demos">GitHub 源码 ↗</a></header>
 <h1>一位巴西达人，四个合作决策</h1>
 <p>一款工具 App 准备在 TikTok 和 Instagram 推广。跟着虚构达人 Lia 的合作案例，看运营如何从评论里找选题、联系达人、核对报价，最后交接广告授权。</p>
 <nav id="nav" aria-label="业务阶段"></nav>
 <article><div class="top"><div><small id="step"></small><h2 id="question"></h2></div><label id="chooser">切换情境　<select id="scene"></select></label></div>
 <div class="grid"><div id="left"></div><div id="right" aria-live="polite"></div></div>
-<div class="line flow"><span id="handoff"></span><a id="next"></a></div></article>
+<div id="report" class="report" aria-live="polite" hidden></div><div class="line flow"><span id="handoff"></span><a id="next"></a></div></article>
 <div class="how" id="method"></div>
 <footer>公开案例采用虚构会话与模拟数据。实际工作由 Codex Computer Use 操作已授权的 WhatsApp 桌面界面。此页用本地规则复现判断过程，不访问真实账号、不发送消息、不存储授权码。</footer></main>
-<script src="comments.js"></script><script src="contact.js?v=3"></script><script src="followup.js?v=2"></script><script src="ad-codes.js"></script>
+<script src="comments.js"></script><script src="contact.js?v=3"></script><script src="followup.js?v=4"></script><script src="ad-codes.js?v=4"></script>
 <script>
 const $=id=>document.getElementById(id);
 const sample=[
@@ -34,8 +34,8 @@ const sample=[
 const pages={
  comments:['选题与脚本','从评论里确定先拍什么','APIFY','把可验证的用户问题写进拍摄要求。',['采集评论','按视频读取 Apify 数据集，保留评论 ID，避免同一条重复计数。','核对样本','区分重复记录、纯链接和表情。允许一条评论出现多个主题。','转成选题','让达人用画面回答问题。上线后再看观看时长和获客成本。']],
  contact:['查找商务邮箱','四处都找不到邮箱，怎么联系达人？','APIFY + CONTACT SKILL','',['先确认是同一位达人','从 Instagram 主页出发，沿公开关联链接核对 TikTok 和 YouTube。仅凭昵称相同不能合并账号。','依次读取公开资料','Apify 采集各平台简介、公开外链与联系按钮。Skill 识别 Business、Parcerias 等合作标记，排除私人邮箱，并记录来源。','按渠道交接','有明确邮箱就结束查找。确认没有邮箱时列入 IG DM，联系前核查历史。对方明确拒绝合作时停止跟进。']],
- bot:['WhatsApp 沟通','收到报价就能确认合作吗？','CODEX COMPUTER USE','先核对报价与材料，再决定是否交给负责人。',['读取上下文','Codex 通过 Computer Use 查看已授权的 WhatsApp 对话，对照联系人、当前项目和最近的人工回复。','只补问缺项','Skill 分开记录币种、交付范围、受众材料和条款确认。常规问题按授权回复，价格与例外交给人决定。','回读与交接','先记录拟发送内容，执行后核对原文和发送状态。无法核实时保留待办，不盲目重发。']],
- ads:['广告授权','视频已上线，现在能交给投放吗？','AD PERMISSIONS','逐条核对授权，只有核验通过的素材才能交接。',['先确认约定','内容上线与允许付费推广是两件事。先核对平台、帖子与授权期限。','按平台排查','Instagram 先区分单条内容与账号问题。TikTok 回到对应视频确认广告设置。','交给投放','记录核验结果、使用范围和到期日。撤销或到期后停止使用，通知负责人。']]
+ bot:['WhatsApp 沟通','私聊怎样议价，哪些进展要汇报？','CODEX COMPUTER USE','先核对报价与材料，再决定是否交给负责人。',['只接管私聊','用 Codex Computer Use 核对 WhatsApp 私聊、项目和人工处理记录。议价不接管群聊，具体还价由负责人决定。','只补问缺项','Skill 分开记录币种、交付范围、受众材料和条款确认。常规问题按授权回复，价格与例外交给人决定。','核验后汇报','发送前保存草稿，发送后核对收件人、原文和回执。按项目汇总报价、缺项和下一步，状态不明时不重发。']],
+ ads:['广告授权','达人在群里说「生成不了码」，怎么办？','AD PERMISSIONS','逐条核对授权，只有核验通过的素材才能交接。',['群里只接管授权问题','核对已授权的合作群、达人、帖子和使用范围。只处理技术问题，群内不接管议价。','按平台排查','先看已有证据，再问一个缺项。Instagram 比对其他 Reel 和专项资格，TikTok 核对原视频授权和期限。','交给投放','记录核验结果、使用范围和到期日。撤销或到期后停止使用，通知负责人。']]
 };
 const ids=Object.keys(pages);
 $('nav').innerHTML=ids.map((id,i)=>'<a href="#'+id+'"><span>0'+(i+1)+'</span>'+pages[id][0]+'</a>').join('');
@@ -45,8 +45,8 @@ const result=(status,title,body)=>'<div class="marker">'+status+'</div><h3>'+tit
 const stages={
  comments:['看全部评论','聚焦收费问题','聚焦设备兼容','聚焦安装体验'],
  contact:['四处都没有邮箱 → IG DM','Instagram 找到邮箱','TikTok 找到邮箱','YouTube 找到邮箱','Linktree 找到邮箱','TikTok 读取失败','两个邮箱待核实'],
- bot:['01　只有单平台报价','02　双平台报价已明确','03　材料齐全，待审批','04　对方承诺稍后补发','05　发送回执不明','06　同事已接管','07　涉及付款与合同','08　对方拒绝合作','09　双方确认，交接制作'],
- ads:['等待达人提供授权码','合作未约定付费推广','达人找不到授权入口','回传的码与原帖不符','收到授权码，尚未核验','平台已核验，准备交接','授权期限已过','达人已撤销授权']
+ bot:['01　只有单平台报价','02　双平台报价已明确','03　材料齐全，待审批','04　对方承诺稍后补发','05　发送回执不明','06　同事已接管','07　涉及付款与合同','08　对方拒绝合作','09　双方确认，交接制作','10　群聊询价，不接管'],
+ ads:adCases('instagram').map(x=>x[0])
 };
 let current,ledger=new Map(),platform='instagram';
 function render(){
@@ -55,6 +55,8 @@ function render(){
  document.querySelectorAll('nav a').forEach((a,k)=>a.setAttribute('aria-current',String(k===i)));
  $('step').textContent='0'+(i+1)+' / 04　'+p[2];$('question').textContent=p[1];
  $('handoff').textContent=p[3];$('next').textContent=(i===3?'回到第一步':'下一步')+' · '+pages[n][0]+' →';$('next').href='#'+n;
+ stages.ads=adCases(platform).map(x=>x[0]);
+ $('report').hidden=current!=='bot';
  $('scene').innerHTML=stages[current].map((t,j)=>'<option value="'+j+'">'+t+'</option>').join('');
  $('method').innerHTML=[0,2,4].map((j,k)=>'<div><small>0'+(k+1)+'</small><b>'+p[4][j]+'</b><p>'+p[4][j+1]+'</p></div>').join('');
  paint();
@@ -75,25 +77,29 @@ function bot(i){
  ['Já estou falando com sua colega.','我已经在和你的同事对接了。',{...full,manual:true}],
  ['Pode confirmar o pagamento hoje?','今天可以确认付款吗？',{...docs,money:true}],
  ['Obrigada, mas não tenho interesse.','谢谢，暂时没有兴趣。',{stop:true}],
- ['Confirmo os dois vídeos e as condições combinadas.','我确认双平台视频和已谈好的条件。',{...docs,approved:true,accepted:true}]
+ ['Confirmo o vídeo nas duas plataformas e as condições combinadas.','我确认同一条视频发到两个平台和已谈好的条件。',{...docs,approved:true,accepted:true}],
+ ['Qual é a oferta de vocês?','你们能给多少钱？',{group:true}]
  ];
  const [message,zh,facts]=states[i];
  const s={identity:'lia',project:'demo',messageId:i+1,authorized:true,...facts};
  const r=decide(s);
- const context=['本次合作希望在 TikTok 和 Instagram Reels 各发布一条视频，能给个总报价吗？','上次只报了 TikTok，这次请确认双平台总价和币种。','还需要一份带统计周期的 Instagram 受众地区截图。','方便发一下 Instagram 受众截图吗？','系统记录：上一条补问没有可确认的发送回执。','系统记录：同事已接手这个合作。','已收到报价和材料，正在等待负责人确认。','这次的合作有兴趣了解吗？','预算已获内部批准，请确认两条视频和约定条件。'][i];
+ const context=['本次合作希望在 TikTok 和 Instagram Reels 发布同一条视频，能给个总报价吗？','上次只报了 TikTok，这次请确认双平台总价和币种。','还需要一份带统计周期的 Instagram 受众地区截图。','方便发一下 Instagram 受众截图吗？','系统记录：上一条补问没有可确认的发送回执。','系统记录：同事已接手这个合作。','已收到报价和材料，正在等待负责人确认。','这次的合作有兴趣了解吗？','预算已获内部批准，请确认同一视频双平台发布和约定条件。','合作群消息 · 有人询问价格。'][i];
  chat(message,zh,context);
- $('handoff').textContent=({ask:'登记待补信息，收到新回复后再更新合作状态。',human:'保留原报价、交付范围与未决事项，交给负责人。',wait:'保留承诺时间，到期先看新消息。',stop:'标记停止跟进，不进入下一轮邀约。',check:'标记发送待核验，暂停自动重试。',handoff:'将已确认的制作要求、排期和授权范围交给内容同事。'})[r.state];
+ document.querySelector('.person small').textContent=s.group?'WhatsApp / 合作群 · 模拟':'WhatsApp / 私聊 · 模拟';
+ drawReport(s);
+ const summary=quoteReport(s);
+ $('handoff').textContent=s.group?'群聊不采集报价，不自动还价，也不发送消息。':({ask:'登记待补信息，收到新回复后再更新合作状态。',human:'保留原报价、交付范围与未决事项，交给负责人。',wait:'保留承诺时间，到期先看新消息。',stop:'标记停止跟进，不进入下一轮邀约。',check:'标记发送待核验，暂停自动重试。',handoff:'将已确认的制作要求、排期和授权范围交给内容同事。'})[r.state];
  const buttons=r.reply?'<button id="send">模拟发送并核对</button><button class="secondary" id="lost">模拟回执不明</button>':'';
  const status={ask:'可以补问',check:'避免重复发送',stop:'停止跟进',human:'人工处理',wait:'静默等待',handoff:'可以交接'}[r.state];
  $('right').innerHTML=result(status,r.title,r.why)+
- row('报价范围',i===7?'未报价':facts.fullScope?'BRL 1,200 · 双平台':'800 · 币种待确认 · 仅 TikTok')+
- row('受众材料',i===7?'无需继续收集':i===0?'待收集':s.insights?'两平台已核对':'缺 Instagram 截图')+
- row('双方条件',i===7?'已拒绝':s.accepted?'双方已确认':'未确认')+
+ row('报价范围',summary.price)+row('受众材料',summary.docs)+row('双方条件',summary.terms)+
  (r.reply?note('建议回复　'+r.zh):'')+
- '<div class="actions">'+buttons+'<button class="secondary" id="more">'+(i===8?'从头演示':'下一情境')+' →</button></div><div id="proof" class="sub" role="status"></div>';
+ '<div class="actions">'+buttons+'<button class="secondary" id="more">'+(i===9?'从头演示':'下一情境')+' →</button></div><div id="proof" class="sub" role="status"></div>';
+ if(!s.group){const alt=document.createElement('button');alt.className='secondary';alt.textContent='换成群聊询价';alt.onclick=()=>choose(9);$('more').after(alt)}
  $('more').onclick=()=>choose((i+1)%states.length);
  function run(ok){
   const status=simulate(s,{sameChat:true,sameText:true,sent:ok},ledger);
+  drawReport(s);
   if(status==='verified')$('outgoing').innerHTML='<div class="bubble mine">'+r.reply+'<div class="sub">模拟发送 · 文本与发送状态一致 ✓</div></div>';
   $('proof').innerHTML=(status==='verified'?'已记录模拟回执。再次点击会拦截同一消息。':status==='unverified'?'待核验。先回看聊天记录，不重复发送。':'同一消息已处理或待核验，已拦截重复操作。')+' <button class="secondary" id="clear">重置演示</button>';
   $('clear').onclick=()=>{ledger.clear();paint()};
@@ -131,20 +137,39 @@ function contact(i){
  $('contrast').onclick=()=>choose(dm?4:0);$('another').onclick=()=>choose((i+1)%7);
  $('handoff').textContent=dm?'交付给建联同事：IG DM 待联系，尚未发送。':ok?'交付给建联同事：商务邮箱和来源，等待核实后邀约。':'暂不邀约，先补齐核验信息。';
 }
+let expandedReport=false;
+function drawReport(s){
+ const delivery=ledger.get(JSON.stringify([s.project,s.identity,s.messageId]));
+ const x=quoteReport(s,delivery);
+ const previous={at:'11:10',name:'Lia',project:'旧合作 · 上线跟进',event:'正常等待',price:'沿用原约定，单独归档',docs:'已交接',terms:'已接受',sent:'本轮未发送',next:'由执行同事跟进，不套用到新报价',tt:'示例主页 A',wa:'示例会话 A'};
+ const list=reportRows([previous,x],expandedReport);
+ $('report').innerHTML='<div class="line"><b>本轮汇报 · 模拟</b><button class="secondary" id="switchReport">'+(expandedReport?'只看重要变化':'查看完整汇总')+'</button></div><p class="sub">'+(expandedReport?'按最近处理时间倒序。新报价与旧项目分开列示。':'仅提示重要回复、交接、异常和待决策项。正常等待或重复问题保持安静。')+'</p>'+
+ (list.map(t=>'<div class="reportItem"><b>'+t.at+'　'+t.name+' · '+t.project+'</b>　<span class="marker">'+t.event+'</span><div>'+t.price+'　/　材料 · '+t.docs+'　/　条款 · '+t.terms+'</div><div>'+t.sent+'　→　'+t.next+'</div><div class="sub">TikTok · '+t.tt+'　 Instagram · '+t.ig+'　 WhatsApp · '+t.wa+'</div></div>').join('')||'<b>本轮无须主动通知。可切换至完整汇总查看记录。</b>')+
+ (expandedReport?'<p class="sub">未检查范围 · '+(s.group?'群内议价已排除':'未获授权的群聊及私人对话')+'。真实汇报附已核实的主页和联系方式，公开演示仅用占位符。</p>':'');
+ $('switchReport').onclick=()=>{expandedReport=!expandedReport;drawReport(s)};
+}
 function ads(i){
- const tt=platform==='tiktok',tag=tt?'TT':'IG';
- const r=assessAdCode({platform,post:'POST-A',scope:i!==1,issue:['','','missing','','','','','revoked'][i],message:i<3?'':'[DEMO-'+tag+'-'+(i===3?'B':'A')+']',matched:i!==3,verified:i===5,until:i===6?'2029-12-31':'2030-02-01',today:'2030-01-01'});
- $('handoff').textContent=['等待达人回传本条视频的授权码和期限。','先交商务同事确认广告使用权，暂不索码。','记录已检查的入口，仍无结果时交平台支持核实。','退回核对原帖，不使用不匹配的授权码。','交投放同事核对账号、帖子、范围和期限，暂不投放。','按平台登记已核验素材与到期日，交给投放同事。','暂停使用，续期前重新征得同意。','通知投放负责人停止使用，保留撤销记录。'][i];
- const name=tt?'TikTok Spark Ads':'Instagram Partnership Ads';
- const action=['请达人提供本条视频的授权码','先确认付费推广范围','先核实缺失入口的原因','回传内容指向另一条帖子','收到授权码，尚未完成核验','记录通过，可以交接','暂停使用并确认续期','停止使用，通知投放同事'][i];
- $('left').innerHTML='<div class="paper"><label class="label" for="platform">选择合作平台</label><select id="platform"><option value="instagram">Instagram Partnership Ads</option><option value="tiktok">TikTok Spark Ads</option></select><h3>Lia · 应用实测视频</h3>'+row('已发布素材',tt?'TikTok · 视频 A':'Instagram · Reel A')+row('授权范围',i===1?'未明确':'已约定本条内容')+row('回传',i<3?'尚未收到':i===3?'发现帖子 B 的模拟码':'帖子 A 的模拟码')+row('有效期',i===1?'未约定':i===7?'已撤销':i===6?'已到期':i===5?'已核对 · 模拟期限内':'待核验')+'</div>';
- $('platform').value=platform;$('platform').onchange=e=>{platform=e.target.value;paint()};
- const question=tt?'Pode abrir as configurações de anúncios do vídeo combinado e confirmar se a opção de autorização aparece?':'A opção de parceria aparece em outro Reel seu?';
- const draft=tt?'Pode gerar o código Spark Ads no vídeo combinado e confirmar o prazo de autorização?':'Pode compartilhar o código de anúncio em parceria deste Reel pelo canal combinado?';
- $('right').innerHTML=result(r.state==='checked'?'已核验 · 模拟':'暂缓交接',action,r.next)+
- (i===0||i===2?note('葡语沟通示例\n'+(i===2?question:draft)):'')+
- '<p class="sub">'+name+' · 独立核验，另一平台的许可不能替代。演示不生成真实广告码。</p><div class="actions"><button id="advance">'+(i===7?'从头演示':'下一情境')+' →</button></div>';
- $('advance').onclick=()=>choose((i+1)%8);
+ const tt=platform==='tiktok', tag=tt?'TT':'IG', cases=adCases(platform);
+ const [label,msg,evidence,reason,reply,options]=cases[i];
+ const route=groupRoute({topic:i===10?'mixed':'adcode',authorized:true,matched:true});
+ const tech=!!msg;
+ const step=i-11;
+ const r=tech?null:assessAdCode({platform,post:'POST-A',scope:step!==0,issue:step===6?'revoked':'',message:step<2?'':'[DEMO-'+tag+'-'+(step===2?'B':'A')+']',matched:step!==2,verified:step===4,until:step===5?'2029-12-31':'2030-02-01',today:'2030-01-01'});
+ const clip=tt?'TikTok · 视频 A':'Instagram · Reel A';
+ const header='<label class="label" for="platform">选择合作平台</label><select id="platform"><option value="instagram">Instagram Partnership Ads</option><option value="tiktok">TikTok Spark Ads</option></select>';
+ $('left').innerHTML='<div class="paper">'+header+'<h3>WhatsApp · 已授权合作群</h3>'+row('合作帖',clip)+row('接管范围',route==='technical_only'?'仅处理码，议价转人工':'Ad Code 技术沟通')+
+ (tech?'<div class="bubble"><small>LIA · 模拟群消息</small><br>'+msg+'</div>'+note('当前证据\n'+evidence):
+ row('推广约定',step===0?'待确认':'已确认使用范围')+row('回传',step<2?'未收到':step===2?'帖子 B 的模拟码':'帖子 A 的模拟码')+row('期限',step===6?'撤销':step===5?'到期':step===4?'已核对':'待核实'))+'</div>';
+ $('platform').value=platform;$('platform').onchange=e=>{platform=e.target.value;render()};
+ const status=tech?(i===19?'等待补充':reply?'一次只问一个问题':'转人工核实'):r.state==='checked'?'模拟核验完成':'暂缓交接';
+ const draft=tech?reply:step===1?(tt?'请按约定期限生成这条视频的 Spark Ads 授权码，通过约定的私密渠道回传。':'请通过约定的私密渠道回传这条 Reel 的合作广告码和授权期限。'):'';
+ const moves=options||[ [[12,'已确认范围']],[[0,'无法生成'],[14,'已收到']],[[14,'已换回正确原帖']],[[15,'已核验通过'],[13,'核验不匹配']],[[16,'已到期'],[17,'撤销']],[[12,'已确认续期']],[[0,'返回排查起点']] ][step];
+ $('right').innerHTML=result(status,label,tech?reason:r.next)+(draft?note('群内回复草稿 · 未发送\n'+draft):'')+
+ '<div class="label">选择后续情况</div><div class="actions">'+moves.map(([n,t],idx)=>'<button data-go="'+n+'" class="'+(idx?'secondary':'')+'">'+t+'</button>').join('')+'</div>'+(i?'<button class="secondary" id="restart">↺ 从「生成不了」重新排查</button>':'');
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.go)));
+ if(i)$('restart').onclick=()=>choose(0);
+ $('handoff').textContent=tech?(i===10?'群内只跟进授权码。费用单独交商务负责人，不在群内议价。':i===7?(tt?'交商务确认可选期限。':'请品牌后台核对指定账号和帖子的待审批请求。'):i===9||i===18?'交接 · Lia / '+clip+' / 原始提示及时间 / 已查证据 / 待核实问题 / 需要协助的动作。':i===19?'保留上次进度，等新证据。':'记录已核实信息和当前问题，等对方补充证据再推进。'):
+ ['先明确品牌、平台、帖子和付费使用范围。','等待回传，群内不公开完整码。','暂停交接，核实原帖。','先由投放同事核对账号、原帖、授权范围和期限。','交投放团队，登记使用范围和到期日。','到期停用，续期另行确认。','通知投放同事停用并记录撤销。'][step];
 }
 $('scene').onchange=paint;window.addEventListener('hashchange',render);render();
 </script></html>

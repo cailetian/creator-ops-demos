@@ -1,6 +1,6 @@
 # 海外达人运营 · 从评论选题到广告授权
 
-**[体验 28 个业务情境](https://cailetian.github.io/creator-ops-demos/)**　/　[直接查看邮箱查找流程](https://cailetian.github.io/creator-ops-demos/#contact)　/　[下载离线版](https://github.com/cailetian/creator-ops-demos/archive/refs/heads/main.zip)
+**[体验 41 个业务情境](https://cailetian.github.io/creator-ops-demos/)**　/　[直接查看邮箱查找流程](https://cailetian.github.io/creator-ops-demos/#contact)　/　[下载离线版](https://github.com/cailetian/creator-ops-demos/archive/refs/heads/main.zip)
 
 一款工具 App 准备在巴西投放。假设达人 Lia 适合拍摄，但简介没写邮箱。要继续找还是直接私信？她只报了 TikTok 的单价，能按双平台套餐提交吗？视频已经上线，什么时候可以交给投放同事？
 
@@ -10,8 +10,8 @@
 | --- | --- | --- |
 | [01 观众想看什么](https://cailetian.github.io/creator-ops-demos/#comments) | Apify 采集评论，去重、过滤噪声，归纳收费、兼容性与安装问题 | 脚本要点、待核实的产品问题 |
 | [02 去哪里联系](https://cailetian.github.io/creator-ops-demos/#contact) | Instagram → TikTok → YouTube → 主页 Linktree，逐站核对公开商务邮箱 | 邮件名单或 IG DM 待办，附来源 |
-| [03 报价能否提交](https://cailetian.github.io/creator-ops-demos/#bot) | 通过 Codex Computer Use 和 Skill 核对 WhatsApp 上下文，只追问缺失信息 | 套餐报价、受众材料、条款状态、下一步 |
-| [04 广告能否交接](https://cailetian.github.io/creator-ops-demos/#ads) | 分平台确认使用权、视频与期限，排查授权异常 | 可交接素材、待核验项和到期记录 |
+| [03 报价能否提交](https://cailetian.github.io/creator-ops-demos/#bot) | WhatsApp 只接管私聊议价，核对报价与材料，重要变化才通知 | 套餐报价、受众材料、条款状态、下一步 |
+| [04 广告能否交接](https://cailetian.github.io/creator-ops-demos/#ads) | 接管合作群 Ad Code 问题，按截图逐步排查，不在群内议价 | 可交接素材、待核验项和到期记录 |
 
 ## 01 · 从观众的问题写出拍摄要求
 
@@ -44,23 +44,54 @@
 | 四处均无邮箱 | 留空 | IG DM | 在 IG 主页核对历史，准备首次私信 |
 | TikTok 读取失败 | 留空 | 待复核 | 补查 TikTok，避免误判为无邮箱 |
 
-## 03 · WhatsApp 报价需要补问什么
+## 03 · WhatsApp 私聊怎样议价，哪些进展会上报？
 
-实际工作中，我使用 Codex Computer Use 操作已授权的 WhatsApp 桌面界面。Skill 用当前项目规则核对联系人、最近消息与人工处理记录。分别记录报价是否完整、材料是否齐全以及条款是否已被双方接受。
+我用 Codex Computer Use 操作已授权的 WhatsApp 桌面界面。Skill 先核对达人、项目、最新对话和人工处理记录。**议价只接管私聊。** 群里有人问价格，不收集报价、不自动还价。已有同事接手或达人明确拒绝时，停止自动跟进。
 
-![虚构达人的 WhatsApp 报价与处理建议](preview.png)
+[体验私聊与汇报](https://cailetian.github.io/creator-ops-demos/#bot) · 点击「换成群聊询价」查看处理差异，或点击「查看完整汇总」对照新旧合作。
 
-- **Lia 只说一条 TikTok 视频收 800。** 保留原报价，补问币种以及 TikTok 和 Reels 的套餐总价。
-- **她补充双平台报价并发来 TikTok 截图。** 只补问带统计周期的 Instagram 受众地区截图，不重复询价。
-- **材料收齐。** 交负责人确认预算和条款。双方明确接受后才交接制作。已被同事接管或明确拒绝的对话不再自动跟进。
-- **发送后回执不明。** 先核对聊天对象、发送文本和状态。点击「模拟回执不明」再点「模拟发送并核对」，可以看到同一消息如何被拦截。
+| Lia 的回复 | 下一步 | 汇报结论 |
+| --- | --- | --- |
+| 一条 TikTok 视频 800 | 只问币种及同一视频双平台发布的套餐总价 | 币种未知，单平台报价，未成交 |
+| 两个平台合计 BRL 1,200，已发 TikTok 截图 | 补问 Instagram 受众地区和统计周期 | 报价齐全，材料待补 |
+| 明早补发截图 | 保留承诺时间，届时先查最新消息 | 正常等待，不重复提醒 |
+| 两个平台材料齐全 | 整理交付范围、周期、使用权和未决条款 | 交负责人决定是否还价及具体金额 |
+| 预算已批准，双方接受条款 | 交接脚本、排期和授权范围 | 转制作执行 |
 
-## 04 · 视频上线后按平台核对授权
+**主动通知**只报重要新回复、交接、异常和需要拍板的事项。普通等待、没有变化和重复阻碍不反复通知。**按需汇总**按最近处理时间倒序排列，分开列出新项目报价和旧项目执行。逐人附已核实的 TikTok、Instagram 主页和 WhatsApp 联系方式，缺失项标为待提供。以下示例均为虚构数据。
 
-先确认双方约定包含付费推广，再向达人索取指定帖子的授权码。达人提供代码后核对账号、原帖、使用范围和有效期。未核验的内容暂缓交接，到期或撤销时通知投放同事停止使用。
+> **15:40 · Lia · 新合作 · 待决策**  
+> BRL 1,200，覆盖同一视频双平台发布。两平台受众材料已核对，双方尚未确认条款。请负责人决定是否还价。本轮未发送。  
+> **11:10 · Lia · 旧合作 · 正常等待**  
+> 已交接执行同事，保留原约定。旧报价不带入新合作。
 
-- **Instagram**　若找不到合作广告入口，先对比另一条 Reel，区分单条内容和账号资格问题。[Meta 合作广告说明](https://www.facebook.com/business/instagram/collaborate-with-creators)
-- **TikTok**　请达人在对应视频的广告设置里确认期限，再通过约定渠道回传 Spark Ads 视频码。[TikTok 视频授权说明](https://ads.tiktok.com/resources/help/article/how-to-create-spark-ads-for-smart-campaigns-on-tiktok-ads-manager?lang=en)
+保存草稿后，核对收件人、实际发出的原文和发送状态。汇报区分仅草稿、已核验发送、回执未明、未检查范围。回执不明时先查记录，再次点击模拟发送会拦截重复操作。
+
+![虚构的私聊报价和本轮汇报](preview.png)
+
+## 04 · 达人在合作群说「生成不了 Ad Code」，我怎么接手？
+
+**广告授权码流程接管已授权合作群中的技术沟通。** 先匹配达人、群、平台和原帖，确认已约定付费推广范围。群里同时问「码生成不了，能加钱吗」，只追问授权问题，费用另交商务负责人私下处理。
+
+[从「生成不了」开始逐步排查](https://cailetian.github.io/creator-ops-demos/#ads) · 切换 Instagram 和 TikTok，按达人后续回复选择分支。
+
+先看聊天里的截图或录屏，分清对方自述和已核实内容。证据不足时只问当前一步，例如「方便发一下这条视频卡住那一步的截图吗？请遮住无关信息和授权码。」等回复时保留进度，不连续催问。
+
+| 达人反馈 | 下一步只核实什么 | 根据证据如何处理 |
+| --- | --- | --- |
+| IG 没有入口 | 同账号另一条 Reel 是否有入口 | 只有本帖异常就查内容提示。多条都缺入口，先核对是否为公开专业账号，再查合作广告资格 |
+| 账号全绿 | 专业面板中的专项资格提示 | 普通账号状态无法单独证明合作广告资格 |
+| 按钮灰色 | 按钮旁的限制原文 | 区分账号、内容或前置条件，避免要求删帖重发 |
+| 点击生成时报错 | 错误原文、出现时间及已有授权记录 | 需要时再看短录屏，核对应用版本及重开结果，避免重复生成 |
+| 对方说品牌必须批准 | 对应 Reel、准确品牌账号与实际待批提示 | 已确认待审批才交品牌后台核查。没有请求记录时不预判原因 |
+| TikTok 不能选约定期限 | 原视频的授权设置、可选期限和现有记录 | 与约定不符先暂停，差异交负责人确认，不擅改期限 |
+| 已收到码 | 原帖、账号、平台、范围和有效期 | 核验后才交投放，错帖退回核实，到期或撤销立即停用 |
+
+**什么时候交给投放？** 已证实需要品牌后台操作、出现明确限制，或按现有证据排查仍无解。交接时附达人账号、帖子链接、提示原文和时间、账号及资格证据、其他视频对照、已试动作和结果、未知项，以及需要同事执行的具体操作。技术协助与可投放确认分开记录。
+
+![合作群中按反馈逐步排查广告授权码](ad-preview.png)
+
+[Meta 合作广告说明](https://www.facebook.com/business/instagram/collaborate-with-creators) · [TikTok 视频授权说明](https://ads.tiktok.com/resources/help/article/how-to-create-spark-ads-for-smart-campaigns-on-tiktok-ads-manager?lang=en)
 
 ## 演示与源代码
 

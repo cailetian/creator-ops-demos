@@ -113,3 +113,44 @@ test('Opt-out, failed scrape, and absent profile have different outcomes',()=>{
  assert.equal(routeDataset(patchRow(2,{error:true})).channel,'待复核');
  assert.equal(routeDataset(patchRow(2,{absent:true})).channel,'IG DM');
 });
+const {quoteReport,reportRows}=require('./followup');
+const {groupRoute,adCases}=require('./ad-codes');
+test('A group quote never produces an offer or an outbound reply',()=>{
+ const group={...lead,group:true};
+ assert.equal(simulate(group,receipt,new Map()),'draft_only');
+ assert.equal(reportRows([quoteReport(group)]).length,0);
+ assert.match(quoteReport(group).price,/不采集/);
+});
+test('Only the authorized technical portion of mixed group messages is handled',()=>{
+ const known={authorized:true,matched:true};
+ assert.equal(groupRoute({...known,topic:'mixed'}),'technical_only');
+ assert.equal(groupRoute({...known,topic:'adcode'}),'technical');
+ assert.equal(groupRoute({...known,topic:'price'}),'skip');
+ for(const f of [{authorized:false},{matched:false},{manual:true}])
+  assert.equal(groupRoute({...known,...f,topic:'adcode'}),'hold');
+});
+test('A full digest preserves separate projects in reverse order and marks gaps',()=>{
+ const a={...quoteReport(lead),at:'10:50',event:'正常等待',project:'old',tt:''};
+ const b={...quoteReport(lead),at:'11:25',project:'new'};
+ assert.deepEqual(reportRows([a,b],true).map(x=>x.project),['new','old']);
+ assert.equal(reportRows([a,b],true)[1].tt,'待提供');
+ assert.deepEqual(reportRows([a,{...b,repeat:true}]),[]);
+ assert.equal(reportRows([a,b]).length,1);
+});
+test('Pricing, proof and approval remain independent',()=>{
+ const x=quoteReport({...lead,insights:true});
+ assert.equal(x.event,'待决策');assert.equal(x.terms,'未确认');
+ assert.match(quoteReport({...lead,currency:null,fullScope:false}).price,/币种待确认/);
+ assert.match(quoteReport(lead,'unverified').sent,/未核实/);
+ assert.match(quoteReport(lead,'verified').sent,/已核验/);
+ assert.match(quoteReport(lead).sent,/草稿/);
+});
+for(const platform of ['instagram','tiktok'])test(platform+' evidence branches are connected and terminal checks have no group reply',()=>{
+ const rows=adCases(platform);
+ assert.equal(rows.length,20);
+ for(const item of rows)for(const [to] of item[5]||[])assert.ok(rows[to]);
+ for(const i of [7,9,18,19])assert.equal(rows[i][4],'');
+ assert.match(rows[10][4],/截图/);
+ assert.doesNotMatch(rows[10][4],/报价|加钱/);
+ assert.match(rows[6][0],platform==='instagram'?/批准/:/期限/);
+});
