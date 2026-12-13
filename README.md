@@ -13,11 +13,23 @@
 | [03 报价能否提交](https://cailetian.github.io/creator-ops-demos/#bot) | WhatsApp 只接管私聊议价，核对报价与材料，重要变化才通知 | 套餐报价、受众材料、条款状态、下一步 |
 | [04 广告能否交接](https://cailetian.github.io/creator-ops-demos/#ads) | 接管合作群 Ad Code 问题，按截图逐步排查，不在群内议价 | 可交接素材、待核验项和到期记录 |
 
-每个演示下方均附业务目标、处理步骤和输出范例。可直接查看[评论复盘样例](comment-report.md)、[WhatsApp 决策流程图](whatsapp-flow.png)和[双平台授权排查与葡语话术](ad-guide.md)。
+进入任一演示，先看六个主题的 **知识库总览**，切换至 **处理流程图** 看判断分支。点图放大，或下载 SVG。选择 **情境演示** 试跑案例，下面还附有处理步骤和输出范例。
+
+[查看八张图的绘制代码](atlas.js) · 可直接查看[评论复盘样例](comment-report.md)、[WhatsApp 决策流程图](bot-flow.svg)和[双平台授权排查与葡语话术](ad-guide.md)。
 
 在每个演示下方展开 **查看实现**，可读到该页面实际使用的 JavaScript 函数。也可在项目目录运行 `node examples.cjs`，查看[四个场景的可执行示例](examples.cjs)。
 
 ## 01 · 评论区里，观众在聊剧情还是产品？
+
+[交互演示](https://cailetian.github.io/creator-ops-demos/#comments)　/　[知识库总览](comments-overview.svg)　/　[处理流程图](comments-flow.svg)
+
+![Apify评论分析 · 知识库总览](comments-overview.svg)
+
+<details><summary>展开Apify评论分析流程图</summary>
+
+![Apify评论分析 · 处理流程图](comments-flow.svg)
+
+</details>
 
 [打开交互分析与建议简报](https://cailetian.github.io/creator-ops-demos/#comments) · 选择剧情版或实测版，点击任一维度查看葡语原话与中文译文。可下载当前样本的建议、证据和复盘指标。
 
@@ -51,6 +63,16 @@ console.log(a.productRate, a.suggestions[0].topic) // 0.3  剧情与植入
 
 ## 02 · 找不到邮箱也保留优质达人
 
+[交互演示](https://cailetian.github.io/creator-ops-demos/#contact)　/　[知识库总览](contact-overview.svg)　/　[处理流程图](contact-flow.svg)
+
+![达人商务邮箱查找 · 知识库总览](contact-overview.svg)
+
+<details><summary>展开达人商务邮箱查找流程图</summary>
+
+![达人商务邮箱查找 · 处理流程图](contact-flow.svg)
+
+</details>
+
 从确认过的 Instagram 主页出发，用 Apify 收集公开简介和外链，用 Skill 核对账号归属、地址用途和来源。找到唯一明确的商务邮箱就停止查找，避免同一位达人被多个渠道重复邀约。
 
 1. **Instagram**　看简介和公开商务字段，先留存主页关联的 Linktree 链接。
@@ -82,6 +104,16 @@ console.log(routeDataset(profiles).channel) // 待复核
 
 ## 03 · WhatsApp 私聊怎样议价，哪些进展会上报？
 
+[交互演示](https://cailetian.github.io/creator-ops-demos/#bot)　/　[知识库总览](bot-overview.svg)　/　[处理流程图](bot-flow.svg)
+
+![WhatsApp博主合作 · 知识库总览](bot-overview.svg)
+
+<details><summary>展开WhatsApp博主合作流程图</summary>
+
+![WhatsApp博主合作 · 处理流程图](bot-flow.svg)
+
+</details>
+
 我用 Codex Computer Use 操作已授权的 WhatsApp 桌面界面。Skill 先核对达人、项目、最新对话和人工处理记录。**议价只接管私聊。** 群里有人问价格，不收集报价、不自动还价。已有同事接手或达人明确拒绝时，停止自动跟进。
 
 [体验私聊与汇报](https://cailetian.github.io/creator-ops-demos/#bot) · 点击「换成群聊询价」查看处理差异，或点击「查看完整汇总」对照新旧合作。
@@ -94,7 +126,7 @@ console.log(routeDataset(profiles).channel) // 待复核
 | 两个平台材料齐全 | 整理交付范围、周期、使用权和未决条款 | 交负责人决定是否还价及具体金额 |
 | 预算已批准，双方接受条款 | 交接脚本、排期和授权范围 | 转制作执行 |
 
-![WhatsApp 私聊核验、群聊分流、回执处理及交接流程](whatsapp-flow.png)
+
 
 切换情境可看到当前步骤。模拟回执不明时，流程图会标出暂停重发的分支。
 
@@ -120,6 +152,16 @@ console.log(reportRows([quoteReport(q, 'unverified')])[0].event) // 异常
 ```
 
 ## 04 · 达人在合作群说「生成不了 Ad Code」，我怎么接手？
+
+[交互演示](https://cailetian.github.io/creator-ops-demos/#ads)　/　[知识库总览](ads-overview.svg)　/　[处理流程图](ads-flow.svg)
+
+![广告授权码排查 · 知识库总览](ads-overview.svg)
+
+<details><summary>展开广告授权码排查流程图</summary>
+
+![广告授权码排查 · 处理流程图](ads-flow.svg)
+
+</details>
 
 **广告授权码流程接管已授权合作群中的技术沟通。** 先匹配达人、群、平台和原帖，确认已约定付费推广范围。群里同时问「码生成不了，能加钱吗」，只追问授权问题，费用另交商务负责人私下处理。
 

@@ -52,17 +52,54 @@
  .matrix>div>*:last-child{grid-column:1/-1}.matrix .matrixHead>*:last-child{display:none}
  .scoreline>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:9px}.scoreline b{font-size:17px}
 }
+body{background:#f3f6fa;color:#102947}
+main{width:min(1210px,96%)}header{padding:10px 2px 9px;color:#1a425c;border-color:#cfdde7}
+header b{font-size:14px;letter-spacing:.045em}header b:before{background:#04998b}
+nav{margin:10px 0;gap:7px}nav a{padding:9px 5px;background:#e2ecf3;color:#214562;border-radius:8px}
+nav a[aria-current=true]{background:#112e51}nav a span{color:#007c72}nav a[aria-current=true] span{color:#82f6db}
+.atlas{border-radius:13px;overflow:hidden;border:1px solid #d0dde8;box-shadow:0 4px 15px #20385809;background:#fff}
+#art{display:block;cursor:zoom-in;background:#fff;border:none;border-radius:0;width:100%;line-height:0;padding:0}
+#art svg,#zoomArt svg{display:block;width:100%;height:auto}
+#art:focus-visible{outline-offset:-3px}
+.atlasTools,.atlasView,.atlasOpts,.zoomTools{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.atlasTools{justify-content:space-between;padding:8px 16px;background:#f8fafc;border-bottom:1px solid #dee7ec}
+.atlasTools button,.zoomTools button,#goTop{padding:6px 12px;color:#24445d;background:#e7eff6;font-size:14px;line-height:1.55}
+.atlasView button{color:#214562;background:transparent;font-size:15px}
+.atlasTools button:hover,.zoomTools button:hover,#goTop:hover{background:#d7e8ee}
+.atlasView button[aria-pressed=true]{background:#087f76;color:#fff}
+.atlasView #tryCase{color:#075b55;text-decoration:underline;text-underline-offset:4px}
+#exercise{margin-top:18px;scroll-margin-top:10px}
+#zoomPane{width:98vw;height:96vh;max-width:none;max-height:none;border-radius:12px;padding:0;border:1px solid #c1d1dc;color:#173554}
+#zoomPane::backdrop{background:#0c2547b5}
+#zoomPane[open]{display:flex;flex-direction:column}
+.zoomTools{padding:10px;justify-content:center;border-bottom:1px solid #dde7ee}
+#zoomArt{overflow:auto;flex:1;padding:6px;overscroll-behavior:contain}
+#zoomArt svg{max-width:none}
+#goTop{margin:0 0 12px}
+@media(max-width:760px){
+ main{width:95%}header b{font-size:12px}header a{font-size:12px}nav{gap:5px}nav a{padding:7px 2px}
+ .atlasTools{padding:6px;gap:4px}.atlasView,.atlasOpts{width:100%;gap:3px}.atlasView button{flex:1;white-space:nowrap}
+ .atlasTools button,.zoomTools button{font-size:12px;padding:5px 6px}
+ .atlasOpts{justify-content:flex-end}.atlasOpts:before{content:'点图放大，可拖动查看';margin-right:auto;font-size:11px;color:#46647a}
+ .atlasOpts #zoomOpen{display:none}
+}
 </style>
-<main><header><b>CREATOR OPERATIONS</b><a href="https://github.com/cailetian/creator-ops-demos">GitHub 源码 ↗</a></header>
-<h1>一位巴西达人，四个合作决策</h1>
-<p>一款工具 App 准备在 TikTok 和 Instagram 推广。跟着虚构达人 Lia 的合作案例，看运营如何从评论里找选题、联系达人、核对报价，最后交接广告授权。</p>
+<main><header><b>海外达人运营　/　案例图解</b><a href="https://github.com/cailetian/creator-ops-demos">GitHub 源码 ↗</a></header>
 <nav id="nav" aria-label="业务阶段"></nav>
-<article><div class="top"><div><small id="step"></small><h2 id="question"></h2></div><label id="chooser">切换情境　<select id="scene"></select></label></div>
+<section class="atlas" aria-label="业务图解">
+ <div class="atlasTools">
+  <div class="atlasView"><button data-view="overview" aria-pressed="true">知识库总览</button><button data-view="flow" aria-pressed="false">处理流程图</button><button id="tryCase">情境演示 ↓</button></div>
+  <div class="atlasOpts"><button id="zoomOpen">放大查看</button><button id="saveArt">下载矢量图 ↓</button></div>
+ </div>
+ <button id="art" aria-label="放大图解"></button>
+</section>
+<dialog id="zoomPane" aria-label="图解大图"><div class="zoomTools"><button id="zoomDown">缩小 −</button><button id="zoomFit">适应宽度</button><button id="zoomUp">放大 ＋</button><button id="zoomClose">关闭 ×</button></div><div id="zoomArt" tabindex="0"></div></dialog>
+<article id="exercise"><div class="top"><div><small id="step"></small><h2 id="question"></h2></div><label id="chooser">切换情境　<select id="scene"></select></label></div>
 <div class="grid"><div id="left"></div><div id="right" aria-live="polite"></div></div>
 <div id="report" class="report" aria-live="polite" hidden></div><div class="line flow"><span id="handoff"></span><a id="next"></a></div></article>
 <div id="method"></div><div id="caseGuide"></div><details id="source"></details>
-<footer>公开案例采用虚构会话与模拟数据。实际工作由 Codex Computer Use 操作已授权的 WhatsApp 桌面界面。此页用本地规则复现判断过程，不访问真实账号、不发送消息、不存储授权码。</footer></main>
-<script src="comments.js?v=5"></script><script src="contact.js?v=3"></script><script src="followup.js?v=4"></script><script src="ad-codes.js?v=6"></script><script src="guide.js?v=6"></script>
+<button id="goTop">回到图解 ↑</button><footer>公开案例采用虚构会话与模拟数据。实际工作由 Codex Computer Use 操作已授权的 WhatsApp 桌面界面。此页用本地规则复现判断过程，不访问真实账号、不发送消息、不存储授权码。</footer></main>
+<script src="atlas.js?v=7"></script><script src="comments.js?v=5"></script><script src="contact.js?v=3"></script><script src="followup.js?v=4"></script><script src="ad-codes.js?v=6"></script><script src="guide.js?v=6"></script>
 <script>
 const $=id=>document.getElementById(id);
 const sample=[
@@ -121,7 +158,7 @@ function showSource(){
  const box=$('source');
  box.open=false;
  box.innerHTML='<summary>查看实现 · '+title+'</summary><p>'+explanation+'</p><div class="filters">'+steps.map(([label,fn],i)=>'<button data-fn="'+i+'">'+label+'</button>').join('')+'</div><pre tabindex="0"><code id="snippet"></code></pre><div class="refs"></div>';
- box.querySelector('.refs').innerHTML=[[file,file],...more,['业务说明与图表','guide.js'],['四组运行示例','examples.cjs'],['测试用例','demo.test.js']].map(([label,url])=>'<a href="'+base+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('　');
+ box.querySelector('.refs').innerHTML=[[file,file],...more,['业务图解','atlas.js'],['处理示例','guide.js'],['四组运行示例','examples.cjs'],['测试用例','demo.test.js']].map(([label,url])=>'<a href="'+base+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('　');
  const controls=Array.from(box.querySelectorAll('[data-fn]'));
  function pick(j){
   controls.forEach((b,k)=>{b.className=k===j?'':'secondary';b.setAttribute('aria-pressed',String(j===k))});
@@ -129,6 +166,39 @@ function showSource(){
   $('snippet').parentElement.scrollTop=0;
  }
  controls.forEach((b,k)=>b.onclick=()=>pick(k));pick(0);
+}
+
+let sheetType='overview';
+function mountAtlas(){
+ const book=playbooks[current];
+ const renderArt=()=>{
+  const svg=drawSheet(current,sheetType);
+  $('art').innerHTML=svg;
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(sheetType===b.dataset.view)));
+  $('art').setAttribute('aria-label','放大'+book.title+(sheetType==='overview'?'知识库总览':'流程图'));
+  $('saveArt').onclick=()=>{
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+   a.download=book.title+'_'+(sheetType==='overview'?'知识库总览':'当前流程逻辑')+'.svg';
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  };
+ };
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{sheetType=b.dataset.view;renderArt()});
+ const dlg=$('zoomPane'),surface=$('zoomArt');
+ function zoom(factor){
+   const v=surface.clientWidth-16;
+   const w=factor?Math.min(3300,Math.max(v,Math.round(surface.firstElementChild.getBoundingClientRect().width*factor))):v;
+   surface.firstElementChild.style.width=w+'px';
+ }
+ $('art').onclick=$('zoomOpen').onclick=()=>{
+   surface.innerHTML=drawSheet(current,sheetType);dlg.showModal();
+   surface.firstElementChild.style.width=Math.max(surface.clientWidth-16,1120)+'px';
+   surface.scrollTo(0,0);
+ };
+ $('zoomDown').onclick=()=>zoom(.8);$('zoomUp').onclick=()=>zoom(1.25);
+ $('zoomFit').onclick=()=>zoom(0);$('zoomClose').onclick=()=>dlg.close();
+ $('tryCase').onclick=()=>{$('exercise').scrollIntoView({block:'start'});$('scene').focus({preventScroll:true})};
+ $('goTop').onclick=()=>{$('nav').scrollIntoView({block:'start'});};
+ renderArt();
 }
 
 function render(){
@@ -141,7 +211,7 @@ function render(){
  $('report').hidden=current!=='bot';
  $('scene').innerHTML=stages[current].map((t,j)=>'<option value="'+j+'">'+t+'</option>').join('');
  $('method').innerHTML=explainWorkflow(current,p[4]);
- showSource();paint();
+ mountAtlas();showSource();paint();
 }
 function paint(){({comments,contact,bot,ads})[current](Number($('scene').value))}
 function choose(i){$('scene').value=String(i);paint()}
@@ -300,5 +370,5 @@ function ads(i){
  $('handoff').textContent=tech?(i===10?'群内只跟进授权码。费用单独交商务负责人，不在群内议价。':i===7?(tt?'交商务确认可选期限。':'请品牌后台核对指定账号和帖子的待审批请求。'):i===9||i===18?'交接 · Lia / '+clip+' / 原始提示及时间 / 已查证据 / 待核实问题 / 需要协助的动作。':i===19?'保留上次进度，等新证据。':'记录已核实信息和当前问题，等对方补充证据再推进。'):
  ['先明确品牌、平台、帖子和付费使用范围。','等待回传，群内不公开完整码。','暂停交接，核实原帖。','先由投放同事核对账号、原帖、授权范围和期限。','交投放团队，登记使用范围和到期日。','到期停用，续期另行确认。','通知投放同事停用并记录撤销。'][step];
 }
-$('scene').onchange=paint;window.addEventListener('hashchange',render);render();
+$('scene').onchange=paint;window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});render();
 </script></html>

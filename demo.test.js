@@ -218,3 +218,14 @@ test('Combined sample and contact handoffs use the appropriate evidence',()=>{
  for(const phrase of ['3/10 · 30%','8/10 · 80%','11/20 · 55%','功能体验 + 竞品与替代'])assert.ok(output.includes(phrase));
  assert.match(contactOutput(4),/Linktree/);assert.match(contactOutput(5),/读取失败/);
 });
+const {playbooks,drawSheet}=require('./atlas');
+for(const key of Object.keys(playbooks)){
+ test(key+' has six reference cards, a decision flow and matching static assets',()=>{
+  const book=playbooks[key];
+  assert.equal(book.cards.length,6);assert.ok(book.cards.every(c=>c.length===7));
+  assert.equal(book.notes.length,3);
+  const flow=drawSheet(key,'flow');
+  assert.ok((flow.match(/marker-end/g)||[]).length>=10);
+  for(const mode of ['overview','flow'])assert.equal(drawSheet(key,mode),require('node:fs').readFileSync(require('node:path').join(__dirname,key+'-'+mode+'.svg'),'utf8'));
+ });
+}
