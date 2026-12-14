@@ -98,7 +98,7 @@ nav a[aria-current=true]{background:#112e51}nav a span{color:#007c72}nav a[aria-
 @media(min-width:1000px){.sheet>*{max-height:max(540px,calc(100svh - 174px));object-fit:contain}}
 @media(max-width:760px){.atlasTools .sheetTitle,.atlasTools .jump{font-size:12px;flex:1;white-space:nowrap;text-align:center;padding:4px 2px}.branchBar{padding:9px;display:grid;grid-template-columns:1fr 1fr;gap:5px}.branchBar b{grid-column:1/-1;font-size:12px}.branchBar button{font-size:12px;padding:5px 1px}.atlasOpts button:first-child{display:none}.atlasView{justify-content:space-evenly}}
 #pngLink{font-size:14px;padding:4px 9px;color:#146259}#pngLink[hidden]{display:none}@media(max-width:760px){#pngLink{font-size:12px;padding:3px}}
-</style>
+nav #videoEntry{background:#eae6ff;color:#443ab6}nav #videoEntry span{color:#5148be}@media(max-width:760px){nav #videoEntry{grid-column:1/-1}}</style>
 <main><header><b>海外达人运营　/　案例图解</b><a href="https://github.com/cailetian/creator-ops-demos">GitHub 源码 ↗</a></header>
 <nav id="nav" aria-label="业务阶段"></nav>
 
@@ -160,6 +160,7 @@ const pages={
 };
 const ids=Object.keys(pages);
 $('nav').innerHTML=ids.map((id,i)=>'<a href="#'+id+'"><span>0'+(i+1)+'</span>'+pages[id][0]+'</a>').join('');
+$('nav').insertAdjacentHTML('beforeend','<a id="videoEntry" href="video.html"><span>05</span>视频分析后台 ↗</a>');
 const row=(a,b)=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>';
 const note=t=>'<div class="note">'+t+'</div>';
 const result=(status,title,body)=>'<div class="marker">'+status+'</div><h3>'+title+'</h3><p>'+body+'</p>';

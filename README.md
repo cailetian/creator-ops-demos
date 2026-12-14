@@ -1,4 +1,43 @@
-# 海外达人运营 · 从评论选题到广告授权
+# 海外达人运营工具箱
+
+**[打开视频分析后台](https://cailetian.github.io/creator-ops-demos/video.html)**　/　[后台接口](video-server.cjs)　/　[留存评分](video.js)　/　[页面源码](video.html)　/　[自动化测试](video.test.cjs)
+
+## 视频分析后台
+
+同一位达人发了两条视频，Instagram 有 18.42 万次播放，TikTok 有 9.63 万次。哪一版更值得复投？打开 **达人对比**，两端到达产品露出时点的比例分别是 21% 和 52%。播放量与留存率给出了不同的信号。
+
+[![视频分析后台，展示渠道成本、卖点和单条素材诊断](video.png)](https://cailetian.github.io/creator-ops-demos/video.html)
+
+**试用路径**　选择「查看评分依据」检查 V001，再打开「达人对比」查看两端数据。「留存诊断」可按素材等级检索，「数据核对」列出缺项，筛选后可导出 CSV。全部 120 条视频及费用均为模拟数据。
+
+| 运营要判断什么 | 后台怎样处理 | 可执行的下一步 |
+| --- | --- | --- |
+| 播放成本是否可比 | 费用和播放只取同一批可核算记录，算整体 CPM | 先核实缺价视频，再看渠道和卖点 |
+| 双平台差异是否可信 | 同达人、同日、同卖点，两端各一条才形成候选配对 | 复核剪辑、统计时点和流量来源 |
+| 产品露出是否太晚 | V001 平均观看 9.5 秒，首次露出在第 12 秒，植入点留存排在同组末位 | 保留开场，试把露出提到第 8 秒，比较植入点留存、完播和转化 |
+
+**评分方法**　按平台和时长分组，植入留存再按露出位置分组。排除自身后，每项至少有 10 条有效参照。3 秒留存、植入点留存、观看占比、完播率分别占 25%、40%、20%、15%。用同组百分位加权，缺少关键项则暂不评级。该分数用于挑选复盘素材，不能替代转化数据。
+
+### 在本地运行视频后台
+
+GitHub Pages 在浏览器内计算。下列本地版使用同一套评分代码，并提供可运行的 Node.js 24 和 SQLite 接口。仅监听本机，使用单一演示身份及内存数据库，重启即重置。不要用于真实业务数据或公网部署。
+
+```sh
+node --test video.test.cjs
+node video-server.cjs
+```
+
+浏览器打开 `http://127.0.0.1:4173/video.html`，看到「本地 API · 模拟库」即为接口数据。可在另一个终端用下面的模拟记录测试导入。
+
+```sh
+node -e "const row={...require('./video.js').sample()[0],ref:'NEW01'}; fetch('http://127.0.0.1:4173/api/videos',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({rows:[row]})}).then(r=>r.json()).then(console.log)"
+```
+
+- `GET /api/videos` 返回视频、评分、参照数和汇总。页面刷新后可见新增记录。
+- `POST /api/videos` 每批 1 到 100 条。校验失败或同平台编号重复时整批回滚。
+- `PATCH /api/videos` 传入完整 `row` 和当前 `revision`。按平台和编号定位，版本过期返回 409，防止覆盖新修改。
+
+## 达人合作的四个环节
 
 **[打开 WhatsApp 流程图](https://cailetian.github.io/creator-ops-demos/#bot)**　/　**[体验 44 个业务情境](https://cailetian.github.io/creator-ops-demos/)**　/　[直接查看邮箱查找流程](https://cailetian.github.io/creator-ops-demos/#contact)　/　[下载离线版](https://github.com/cailetian/creator-ops-demos/archive/refs/heads/main.zip)
 

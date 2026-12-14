@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>达人视频分析后台 · 留存与投放复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5fb;color:#19264b;font:14px/1.6 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header,nav{width:min(1200px,94%);margin:auto}header,nav,.row,.spread,.filters,.brand,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread,header{justify-content:space-between}
+header{padding:18px 0 12px}.brand{font-weight:750;font-size:21px;letter-spacing:-.02em}.brand svg{width:36px}
+button,select,input,a{font:inherit;color:inherit}button,select,input{background:white;border:1px solid #dce1ef;border-radius:8px;padding:7px 12px}button,a,select{cursor:pointer;font-weight:600}
+a{color:#5347c7;text-decoration:none}a:hover{text-decoration:underline}button:hover{border-color:#7460e9;color:#4e38dc}
+nav{gap:24px}nav button{border:none;background:none;border-radius:0;padding:10px 2px;color:#55627c;border-bottom:3px solid transparent}nav button[aria-pressed=true]{border-color:#6048e6;color:#533ddd}
+.top{background:#fff;border-bottom:1px solid #e3e5f1}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:-.03em}h2{font-size:17px}h3{font-size:15px}p{color:#536281}small,.muted{color:#687493;font-size:13px}
+.tag,.status{display:inline-block;background:#eeebff;color:#5e45ca;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:650}.g2{background:#fff0d8;color:#9e530f}.g0{background:#def8ef;color:#017463}.g3{background:#eef0f6;color:#536281}
+main{padding:22px 0}.toolbar{margin-bottom:17px}.tools{gap:8px}.primary,.primary:hover{background:#5d47df;color:white;border-color:#5d47df}
+.grid,.kpis,.twocol,.tiles{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1.35fr 1fr;margin:16px 0}.twocol{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:repeat(3,1fr);margin-top:16px}
+.box{background:white;border:1px solid #e3e6f1;border-radius:15px;padding:19px 21px;min-width:0;box-shadow:0 4px 14px #172b5c03}
+.kpis .box{padding:14px 18px}.num{font-size:28px;font-weight:720;letter-spacing:-.03em}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:#7259ef}
+.legend{display:flex;gap:13px;align-items:center;font-size:12px}.tt{background:#12aa99}.chart{display:block;width:100%;margin-top:12px}.chart text{font-family:inherit;font-size:13px;fill:#505f80}
+.call{background:#f0edff;border-radius:9px;padding:11px 14px;color:#433289;font-size:13px;line-height:1.65;margin-top:12px}
+.feature{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.stages div{border-top:3px solid #d5d1ff;padding-top:7px}.stages div:nth-child(2){border-color:#f6b654}.stages b{display:block;font-size:23px}
+link[hidden],[hidden]{display:none!important}.table{overflow-x:auto;margin:14px -4px 0}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap;text-align:right}th,td{padding:9px 10px;border-bottom:1px solid #edf0f6}th{background:#f7f8fc;color:#5b6782;font-weight:550}td:first-child,th:first-child{text-align:left}tr:hover td{background:#f9faff}.link{padding:0;background:none;border:none;color:#5945cb}.tools input{width:145px;min-width:0}
+footer{padding:18px 0;color:#687493;font-size:13px}.note{padding:10px 0;color:#495b79}.bar{background:#eef1fa;height:8px;border-radius:5px;overflow:hidden;margin-top:8px}.bar i{background:#6f58ee;display:block;height:100%}
+dialog{width:min(680px,96vw);max-height:92vh;border:0;border-radius:16px;color:inherit;padding:24px}dialog::backdrop{background:#101a3d88}
+.rank{padding:12px 0;border-bottom:1px solid #eee}.steps{display:flex;align-items:stretch;gap:9px;margin-top:16px}.steps div{flex:1;background:#daf6f1;color:#133c48;border:1px solid #96dace;border-radius:9px;padding:13px;font-weight:650}.steps .decision{background:#fff1c9;border-color:#f3cd70;color:#78501d}.steps span{align-self:center}
+.tiles h3{margin-bottom:8px;color:#4841ae}.tiles p{line-height:1.85}.tiles .box{border-top:3px solid #9e90f7}.pager{margin-top:11px}.pager button:disabled{opacity:.45;cursor:default}#detail small{display:block}.big{font-size:30px;line-height:1.3}.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.match div{padding:12px;background:#f5f6fe;border-radius:10px}.match b{display:block;font-size:20px}.match div+div{background:#e9f8f6}.match p{font-size:13px}
+@media(max-width:850px){.grid,.twocol{grid-template-columns:1fr}.tiles,.kpis{grid-template-columns:repeat(2,1fr)}.steps{flex-direction:column}.steps span{transform:rotate(90deg)}nav{gap:13px}.box{padding:16px}.brand{font-size:19px}.kpis .box{padding:10px 12px}.num{font-size:23px}.grid,.kpis,.tiles{gap:10px}.tools{width:100%}h1{font-size:21px}}
+@media(max-width:540px){.tiles{grid-template-columns:1fr}nav{justify-content:space-between;gap:0}nav button{font-size:13px;padding:10px 0}.tools>*{font-size:13px;padding:6px 8px}.brand{gap:6px}.brand svg{width:29px}.brand .tag{font-size:11px}.box{padding:13px}header{gap:8px}header .row{font-size:13px}small,.muted{font-size:12px}.num{font-size:21px}.chart text{font-size:18px}.stages{gap:6px}.stages b{font-size:20px}dialog{padding:15px}.legend{gap:9px}.tools input{width:126px}h2{font-size:16px}.steps{gap:1px}}
+</style>
+<div class="top"><header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6248e4"/><path d="M10 28V19M20 28V10M30 28V15" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/></svg>达人视频分析后台 <span class="tag" id="mode">模拟数据</span></div>
+<div class="row"><a href="index.html" id="back">← 达人运营工具箱</a><a href="https://github.com/cailetian/creator-ops-demos/blob/main/video.js">评分源码 ↗</a><a href="https://github.com/cailetian/creator-ops-demos/blob/main/video-server.cjs">后台源码 ↗</a></div></header>
+<nav aria-label="视频分析"><button>项目总览</button><button>达人对比</button><button>留存诊断</button><button>数据核对</button><button>流程与规则</button></nav></div>
+<main><div class="spread toolbar"><div><h1 id="title">项目总览</h1><p id="caption"></p></div><div class="tools" id="tools">
+<select id="platform" aria-label="平台"><option value="">全部平台</option><option value="IG">Instagram</option><option value="TT">TikTok</option></select>
+<select id="topic" aria-label="卖点"><option value="">全部卖点</option></select>
+<button id="reset">重置</button><button class="primary" id="download">导出明细 ↓</button></div></div>
+<div id="screen"></div><footer>全部记录均为模拟数据。留存仅表示观众到达该时点，不能据此判断广告导致流失或推断实际转化。<br><span id="runtime">本页在浏览器内计算，不连接真实账户。</span></footer>
+</main>
+<dialog id="detail" aria-label="视频诊断"><div class="spread"><h2>单条视频诊断</h2><button id="close">关闭 ×</button></div><div id="body"></div></dialog>
+<script src="video.js"></script>
+<script>
+const $=id=>document.getElementById(id),V=Video;
+let all=V.analyze(V.sample()),tab=0,page=0,search='',grade='',rows=[],exportRows=[];
+const nav=[...document.querySelectorAll('nav button')];
+const names=['项目总览','同一达人，两个平台','逐条检查素材表现','数据核对','从原始记录到拍摄建议'];
+const subtitles=['比较播放成本和产品露出时的观众留存。','按模拟达人编号、发布日期和卖点配对，需另行核实是否为同一素材。','按同平台、同时长段比较。筛选只改变显示范围。','检查缺失项和可比样本量，保留真实的零值。','查看评分依据、后台处理流程与样本边界。'];
+const num=x=>x==null?'—':x.toLocaleString('zh-CN',{maximumFractionDigits:1}),pct=x=>x==null?'—':num(x)+'%',money=x=>x==null?'—':'$'+x.toFixed(2);
+const chip=r=>'<span class="status g'+r.grade+'">'+V.grades[r.grade]+'</span>';
+const box=s=>'<section class="box">'+s+'</section>';
+const kpis=items=>'<div class="kpis">'+items.map(([k,v,d],i)=>box('<div class="muted"><i class="dot" style="background:'+['#6a52e7','#228dca','#11ac99','#e9a53c'][i]+'"></i>'+k+'</div><div class="num">'+v+'</div><small>'+d+'</small>')).join('')+'</div>';
+const table=(heads,items)=>'<div class="table"><table><thead><tr>'+heads.split('|').map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+items.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const openBtn=(r,title='看诊断 →')=>'<button class="link" data-id="'+V.key(r)+'">'+title+'</button>';
+const byPlatform=r=>r.platform==='IG'?'Instagram':'TikTok';
+const unit=(x,u)=>x==null?'—':num(x)+u;
+function chart(){
+ const data=V.topics.filter(t=>rows.some(r=>r.topic===t)),ps=$('platform').value?[$('platform').value]:['IG','TT'];
+ let svg='<svg class="chart" viewBox="0 0 590 192" role="img" aria-label="各卖点在两平台的平均植入点留存">';
+ for(let j=0;j<5;j++){let x=94+j*108;svg+='<path d="M'+x+' 8v151" stroke="#e4e7f3" stroke-dasharray="3 4"/><text x="'+x+'" y="186" text-anchor="middle">'+j*25+'%</text>'}
+ data.forEach((t,i)=>{
+   let y=(i+.5)*159/data.length;
+   svg+='<text x="0" y="'+(y+5)+'">'+t+'</text>';
+   ps.forEach((p,j)=>{
+     const s=V.summarize(rows.filter(r=>r.topic===t&&r.platform===p)),w=(s.reach??0)*4.32,h=y+(j-(ps.length-1)/2)*21;
+     svg+='<rect x="94" y="'+(h-7)+'" width="'+w+'" height="14" rx="4" fill="'+(p==='IG'?'#755cec':'#17b29e')+'"><title>'+p+' · '+s.valid+' 条有效记录</title></rect><text x="'+(102+w)+'" y="'+(h+5)+'">'+pct(s.reach)+'</text>';
+   });
+ });
+ return svg+'</svg>';
+}
+function home(){
+ const s=V.summarize(rows),r=rows.find(x=>x.grade===2)||rows[0];
+ const segments=[...new Set(rows.map(x=>x.platform))].flatMap(p=>V.topics.map(t=>[p,t,V.summarize(rows.filter(x=>x.platform===p&&x.topic===t))])).filter(x=>x[2].count);
+ return kpis([['发布视频',s.count,new Set(rows.map(x=>x.creator)).size+' 位模拟达人'],['累计播放',num(s.views),'按发布记录求和'],['平均植入点留存',pct(s.reach),s.valid+' 条有留存数据'],['每千次播放成本',money(s.cpm),s.priced+' 条可核算费用 · USD']])+
+ '<div class="grid">'+box('<div class="spread"><h2>哪个卖点更能留住观众？</h2><div class="legend"><span><i class="dot"></i>Instagram</span><span><i class="dot tt"></i>TikTok</span></div></div><small>按卖点比较植入点留存均值，空值不参与</small>'+chart())+
+ '<section class="box feature"><div class="spread"><h2>单条复盘　'+r.ref+' · '+r.platform+'</h2>'+chip(r)+'</div><p>'+r.creator+'　'+r.topic+'　·　'+num(r.views)+' 次播放　·　'+r.duration+' 秒</p><div class="stages">'+[['第 3 秒',r.start],['植入 '+unit(r.pos,' 秒'),r.reach],['完播',r.finish]].map(([k,v])=>'<div><small>'+k+'</small><b>'+pct(v)+'</b></div>').join('')+'</div><div class="call">'+(r.gap<0?'平均观看时长比植入时点短 '+num(-r.gap)+' 秒。':'')+r.advice+'</div><div class="spread">'+openBtn(r,'查看评分依据 →')+'<button class="link" data-tab="1">比较两个平台 →</button></div></section></div>'+
+ box('<div class="spread"><h2>渠道与卖点明细</h2><button class="link" data-tab="2">查看视频库 →</button></div>'+table('平台|卖点|发布条数|累计播放|有效留存样本|植入点留存|CPM · USD',segments.map(([p,t,a])=>[p==='IG'?'Instagram':'TikTok',t,a.count,num(a.views),a.valid,pct(a.reach),money(a.cpm)])));
+}
+function pairs(){
+ const list=V.pairs(rows),valid=list.filter(([a,b])=>a.reach!=null&&b.reach!=null);
+ const wins=valid.filter(([a,b])=>a.reach>b.reach).length,tt=valid.filter(([a,b])=>a.reach<b.reach).length;
+ const a=list[0];
+ exportRows=list.flat();
+ return kpis([['候选配对',list.length,'两端各一条且编号不同'],['双方可比',valid.length,'两端均有植入点留存'],['IG 留存更高',wins,'同组候选对比'],['TT 留存更高',tt,'另有 '+(valid.length-wins-tt)+' 组持平']])+
+ (a?'<div class="grid">'+box('<h2>'+a[0].creator+'　'+a[0].date+'　'+a[0].topic+'</h2><div class="match">'+a.map(r=>'<div>'+byPlatform(r)+'<b>'+num(r.views)+' 次</b><p>植入留存 '+pct(r.reach)+'</p>'+openBtn(r)+'</div>').join('')+'</div>')+box('<h2>高播放就等于更多产品曝光吗？</h2><div class="call">'+(a.every(r=>r.views!=null&&r.reach!=null)&&a[0].views>a[1].views&&a[0].reach<a[1].reach?'这组 IG 播放量更高，植入点留存却比 TT 低 '+num(a[1].reach-a[0].reach)+' 个百分点。先核对两版剪辑、流量来源和统计周期，再决定是否复投。':'先核实是否为同一素材，并比较植入时间、流量来源及统计周期。留存比例与播放量需分开判断。')+'</div>')+'</div>':'')+
+ box('<h2>候选记录</h2>'+table('达人|日期|卖点|IG 播放|TT 播放|IG 留存|TT 留存|IG 诊断|TT 诊断',slice(list).map(([x,y])=>[x.creator,x.date,x.topic,num(x.views),num(y.views),pct(x.reach),pct(y.reach),openBtn(x,x.ref),openBtn(y,y.ref)]))+pager(list));
+}
+function slice(a){return a.slice(page*10,page*10+10)}
+function pager(a){return '<div class="spread pager"><small>共 '+a.length+' 条　'+(page+1)+' / '+Math.max(1,Math.ceil(a.length/10))+' 页</small><div class="row"><button data-page="-1" '+(!page?'disabled':'')+'>上一页</button><button data-page="1" '+((page+1)*10>=a.length?'disabled':'')+'>下一页</button></div></div>'}
+function library(){
+ const subset=rows.filter(r=>(grade===''||r.grade===+grade)&&[r.ref,r.creator].some(x=>x.toLowerCase().includes(search.toLowerCase())));
+ exportRows=subset;
+ return box('<div class="spread"><h2>视频库</h2><div class="tools"><input id="query" placeholder="达人或视频编号" aria-label="搜索编号"><select id="level" aria-label="评级"><option value="">全部评级</option>'+V.grades.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select></div></div>'+
+ table('编号|达人|平台|卖点|3 秒|植入点|观看占比|完播|素材分|评级|详情',slice(subset).map(r=>[r.ref,r.creator,r.platform,r.topic,...r.ranks.map(z=>pct(z.v)),r.score??'—',chip(r),openBtn(r)]))+pager(subset));
+}
+function audit(){
+ const missing=r=>[r.start==null?'3 秒留存':'',r.reach==null?'植入点留存':'',r.watch==null?'观看时长':'',r.finish==null?'完播率':'',r.cost==null?'费用':'',r.views==null?'播放量':''].filter(Boolean);
+ const gaps=rows.filter(r=>missing(r).length);exportRows=gaps;
+ return box('<h2>有缺项的记录　'+gaps.length+' / '+rows.length+'</h2><p>只补问缺失的原始数据。缺少费用不影响素材评分，缺少植入留存时暂缓评级。</p>'+table('视频|平台|待补项|评级|下一步',slice(gaps).map(r=>[r.ref,r.platform,missing(r).join('、'),chip(r),openBtn(r,'查依据')]))+pager(gaps));
+}
+function rules(){
+ const topics=[
+ ['01　录入与校验','按平台和视频编号去重。检查发布时间、视频长度、植入位置和百分比。每批最多 100 条，校验失败整批回滚。'],
+ ['02　组建参照库','按平台及视频时长分组，边界为 15、30、60 秒，边界值归前组。植入点留存再按露出在前、中、后三分之一分组。'],
+ ['03　计算百分位','剔除本条后，至少需要 10 条有效参照。百分位等于低于本条的数量加上同值数量的一半，再除以有效参照数，乘以 100。'],
+ ['04　计算素材分','3 秒留存、植入点留存、观看占比、完播率的百分位权重依次为 25%、40%、20%、15%。前两项必需，后两项至少一项可评，缺项按比例分摊。'],
+ ['05　给出下一步','得分至少 70 且植入留存达到 P50 可复用。低于 40 分或植入留存低于 P25 要优先复盘，其余可评样本为稳定。每次只改一个因素。'],
+ ['06　核对成本与结果','CPM 只用费用已知、播放量大于零的记录。费用合计除以对应播放合计，再乘 1,000。评分权重是业务假设，复投还要结合获客或订单。']];
+ return box('<h2>处理流程图</h2><div class="steps"><div>录入视频<br>校验字段与重复项</div><span>→</span><div>匹配同类视频<br>排除当前素材</div><span>→</span><div class="decision">参照与指标够吗？<br>不足则转待评估</div><span>→</span><div>计算四项百分位<br>识别薄弱环节</div><span>→</span><div class="decision">安排单变量试拍<br>核对转化表现</div></div><div class="call">内置样例中，V001 的 3 秒留存为 81%，第 12 秒植入时为 21%。先把产品首次露出提到第 8 秒，其他镜头保持一致，再比较相同发布周期的留存和完播率。</div>')+
+ '<div class="tiles">'+topics.map(([h,t])=>box('<h3>'+h+'</h3><p>'+t+'</p>')).join('')+'</div><p class="note"><a href="https://github.com/cailetian/creator-ops-demos/blob/main/video.test.cjs">查看测试用例 ↗</a>　<a href="https://github.com/cailetian/creator-ops-demos#视频分析后台">运行说明 ↗</a></p>';
+}
+function detail(r){
+ $('body').innerHTML='<div class="spread note"><h2>'+r.ref+'　'+r.platform+'　'+r.creator+'　'+r.topic+'</h2><div><b class="big">'+(r.score??'—')+'</b>　'+chip(r)+'</div></div>'+
+ '<p>片长 '+r.duration+' 秒，植入 '+unit(r.pos,' 秒')+'，平均观看 '+unit(r.watch,' 秒')+'。费用 '+money(r.cost)+'。</p>'+
+ r.ranks.map((z,i)=>'<div class="rank"><div class="spread"><b>'+V.metrics[i]+'　'+pct(z.v)+'</b><span>'+(z.p==null?'待评估':'P'+num(z.p))+'　·　'+z.n+' 条参照</span></div><div class="bar"><i style="width:'+(z.p??0)+'%"></i></div><small>预设权重 '+V.weight[i]+'%　'+(z.v==null?'指标缺失':z.n<10?'有效参照不足 10 条':'已排除本条视频')+'</small></div>').join('')+
+ '<p class="note">3 秒至植入保留率 '+pct(r.hold)+'　·　平均观看时长减植入时点 '+unit(r.gap,' 秒')+'</p><div class="call"><b>'+r.issue+'</b>　'+r.advice+'</div><div class="spread pager"><small>百分位基于全库同类视频，筛选不改变评分。</small><button id="rules">查看计算规则 →</button></div>';
+ $('rules').onclick=()=>{$('detail').close();go(4)};
+ $('detail').showModal();$('detail').scrollTop=0;
+}
+function render(){
+ nav.forEach((n,i)=>n.setAttribute('aria-pressed',String(i===tab)));
+ $('title').textContent=names[tab];$('caption').textContent=subtitles[tab];
+ $('platform').hidden=tab===1;$('tools').hidden=tab===4;
+ rows=all.filter(r=>(tab===1||!$('platform').value||r.platform===$('platform').value)&&(!$('topic').value||r.topic===$('topic').value));
+ exportRows=rows;
+ $('screen').innerHTML=[home,pairs,library,audit,rules][tab]();
+ $('download').disabled=!exportRows.length;
+ if(tab===2){
+   $('level').value=grade;$('query').value=search;
+   $('level').onchange=e=>{grade=e.target.value;page=0;render()};
+   $('query').oninput=e=>{search=e.target.value;page=0;render();$('query').focus({preventScroll:true})};
+ }
+}
+function go(i){tab=i;page=0;render();window.scrollTo(0,0)}
+$('screen').onclick=e=>{
+ const d=e.target.dataset;
+ if(d.id)detail(all.find(r=>V.key(r)===d.id));
+ if(d.tab)go(+d.tab);
+ if(d.page){page+=+d.page;render()}
+};
+$('close').onclick=()=>$('detail').close();
+nav.forEach((b,i)=>b.onclick=()=>go(i));
+V.topics.forEach(t=>$('topic').add(new Option(t,t)));
+$('platform').onchange=$('topic').onchange=()=>go(tab);
+$('reset').onclick=()=>{search=grade=$('platform').value=$('topic').value='';go(tab)};
+$('download').onclick=()=>{
+ const fields=['platform','ref','creator','date','topic','duration','pos','views','cost','start','reach','watch','finish','score','issue','advice'];
+ const quote=x=>'"'+String(x??'').replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"';
+ const csv=[fields,...exportRows.map(r=>fields.map(f=>r[f]))].map(a=>a.map(quote).join(',')).join('\r\n');
+ const a=document.createElement('a');a.download='视频分析_'+names[tab]+'.csv';a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+render();
+if(location.hostname==='127.0.0.1'&&location.port==='4173'){
+ $('back').href='https://cailetian.github.io/creator-ops-demos/';
+ fetch('/api/videos').then(x=>x.json()).then(data=>{
+   if(!Array.isArray(data.rows)||!data.rows.length)throw Error();
+   all=data.rows;$('mode').textContent='本地 API · 模拟库';$('runtime').textContent='已连接本机 SQLite 模拟库。重启服务将重置记录。';render()
+ }).catch(()=>{$('runtime').textContent='本机接口不可用，当前展示内置模拟数据。'});
+}
+</script></html>
