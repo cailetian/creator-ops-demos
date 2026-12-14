@@ -45,7 +45,7 @@ function server(){
    const send=(status,data)=>{res.writeHead(status,{'content-type':'application/json;charset=utf-8','cache-control':'no-store'});res.end(JSON.stringify(data))};
    const host='127.0.0.1:'+http.address().port;
    if(req.headers.host!==host||req.headers.origin&&req.headers.origin!=='http://'+host)return send(403,{error:'仅供本机使用'});
-   const file={'/':'video.html','/video.html':'video.html','/video.js':'video.js'}[req.url];
+   const file={'/':'video.html','/video.html':'video.html','/video.js':'video.js','/atlas.js':'atlas.js'}[req.url.split('?')[0]];
    if(typeof file==='string'&&req.method==='GET'){
      res.setHeader('content-type',file.endsWith('html')?'text/html;charset=utf-8':'text/javascript;charset=utf-8');
      return res.end(readFileSync(path.join(__dirname,file)));

@@ -43,3 +43,33 @@ test('local HTTP server serves dashboard, read, insert and edit',async t=>{
  a.equal((await write('POST',{rows:[row]})).status,200);a.equal((await write('POST',{rows:[row]})).status,409);
  a.equal((await write('PATCH',{row,revision:1})).status,200);a.equal((await write('PATCH',{row,revision:1})).status,409);
 });
+test('four comparisons hold the selected variables fixed',()=>{
+ const a=V.analyze(rows),r=a[0],gs=V.comparisons.map((_,i)=>V.cross(a,r,i));
+ aCheck(gs.map(g=>g.length),[3,2,2,2]);
+ function aCheck(actual,expected){require('node:assert/strict').deepEqual(actual,expected)}
+ aCheck(gs[3].map(g=>g.valid),[3,2]);
+ aCheck(V.ladder(a,r).map(t=>[t.ig.valid,t.tt.valid]),[[58,57],[20,20],[5,5],[1,1]]);
+ aCheck(V.ladder(a,r).map(t=>Math.sign(t.gap)),[1,1,1,-1]);
+ aCheck(V.cross([...a,r],r,2),[]);
+ for(const x of a)for(let i=0;i<4;i++)for(const g of V.cross(a,x,i))for(const v of g.rows){
+   if(i!==2)aCheck([V.band(x.duration),V.place(x)],[V.band(v.duration),V.place(v)]);
+   if(i===0||i===3)aCheck(v.platform,x.platform);
+   if(i!==0)aCheck(v.topic,x.topic);
+   if(i===2)aCheck([v.creator,v.date],[x.creator,x.date]);
+ }
+});
+test('each contribution, missing optional metric, feedback and tie counts',()=>{
+ const data=V.analyze(rows);
+ for(const r of data){
+   const terms=V.breakdown(r),s=V.feedback(r);
+   a.ok(s.br&&s.msg&&s.check);
+   if(r.score!=null)a.equal(Math.round(terms.reduce((s,z)=>s+(z.points??0),0)),r.score);
+   else a.ok(terms.every(z=>z.points==null));
+ }
+ a.equal(data[0].ranks[0].lower,21);a.equal(data[0].ranks[0].ties,1);
+ a.equal(data[2].grade,2);a.ok(data[2].score>=40&&data[2].ranks[1].p<25);
+ a.equal(V.breakdown(data[6])[3].points,null);
+ a.match(V.feedback(data[0]).msg,/12 秒移到第 8 秒/);
+ a.match(V.feedback(data[11]).msg,/截图/);
+ a.equal(V.feedback(data[1]).msg.includes('复测'),true);
+});
